@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta name="robots" content="noindex,nofollow">
+<title>MonacHub site vitrine V3</title>
+<meta content="Prototype navigable du nouveau site vitrine de MonacHub, l'application qui réunit tout ce qui se réserve à Monaco, en français, anglais et italien. Cinq pages : Je réserve avec la réservation qui avance au défilement, J'ai un établissement avec MonacHub Pro et son tarif, partenaires avec emplacements à remplir, Monaco avec l'équipe et la distinction, contact avec les réseaux sociaux. Maquette de site web, landing page de startup." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--marine-900:#0F1F45;--marine-700:#1A327C;--action:#2F5BEA;--ground:#F4F6FB;--ink:#16234A;--soft:#5B6785;--line:#C9D2EA;--mist:#CFD9F5;--chip:#E1E9F9;--grad:radial-gradient(120% 85% at 50% 105%,#2A4FC0 0%,#1A327C 36%,#0F1F45 72%);--display:'Libre Baskerville',Georgia,serif;--body:'DM Sans',Arial,sans-serif;color-scheme:light}
+/* Mise en page : colonne de 1200 px, bandeaux marine en alternance avec des bandeaux blancs et gris clair */
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.14;letter-spacing:-.4px}
+h2{font-size:clamp(26px,3.2vw,40px);line-height:1.2}
+h3{font-size:20px;font-weight:600;line-height:1.3}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--action);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #9DB3FF;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,4vw,32px)}
+.band{padding-block:clamp(56px,8vw,96px)}.ground{background:var(--ground)}.marine{background:var(--grad);color:#fff}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:38em}.marine .lead{color:var(--mist)}.soft{color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:20px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;border:1px solid var(--marine-700);background:var(--marine-700);color:#fff;font:600 16px var(--body);cursor:pointer;text-align:center}.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.btn.white{background:#fff;border-color:#fff;color:var(--marine-900)}.btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;display:flex;flex-direction:column;gap:8px}.ground .card{border-color:transparent}.card.tint{background:var(--ground);border-color:transparent}
+.view{display:none}.view.on{display:block}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--marine-900);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:600;font-size:20px;min-height:44px}.brand:hover{text-decoration:none}
+.brand svg{height:22px;width:50px;fill:currentColor}
+.nav{display:flex;align-items:center;gap:30px;font-weight:500;font-size:16px}
+.nav a{color:#fff;padding:10px 0 8px;border-bottom:2px solid transparent}.nav a:hover{text-decoration:none;border-bottom-color:rgba(255,255,255,.5)}.nav a[aria-current="page"]{border-bottom-color:#fff}
+.side{display:flex;align-items:center;gap:18px}
+.langs{display:flex;gap:10px;font-size:14px;font-weight:600;color:var(--mist)}.langs b{color:#fff}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:980px){
+.burger{display:flex}.side .btn{display:none}
+.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--marine-900);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-top:1px solid rgba(255,255,255,.15)}
+.nav.open{display:flex}.nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+}
+</style>
+<style>
+.nb{white-space:nowrap}
+.who a{white-space:nowrap;overflow-wrap:normal;font-size:clamp(12.5px,3.6vw,15px)}
+@media (max-width:400px){.who{padding:16px;gap:12px}.who img{width:56px;height:56px}}
+.vault{position:relative;overflow:hidden;background:var(--grad);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+.vault::before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03)}
+.vault>*{position:relative}.vault .lead{color:var(--mist)}
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.vtile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .25s ease,background .25s ease}.vtile:hover{transform:translateY(-4px);background:rgba(255,255,255,.14)}
+.vtile i{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--marine-700);display:flex;align-items:center;justify-content:center}
+.vh{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.vtile b{font-weight:600;font-size:18px}.vtile span{color:var(--mist);font-size:15px}
+@media (max-width:860px){.vault{grid-template-columns:1fr}}@media (max-width:480px){.vgrid{grid-template-columns:1fr}}
+.story{display:flex;flex-direction:column;gap:28px;max-width:920px}
+.st-rail{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.st-line{position:absolute;left:8.33%;right:8.33%;top:12px;height:2px;background:var(--line)}.st-line i{display:block;height:100%;width:0;background:var(--marine-700);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.st-dot{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0 2px;min-height:64px;cursor:pointer;font:600 15px var(--body);color:var(--soft)}
+.st-dot i{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:background .3s ease,border-color .3s ease,transform .3s ease}
+.st-dot.on i{background:var(--marine-700);border-color:var(--marine-700)}.st-dot.cur{color:var(--marine-700)}.st-dot.cur i{transform:scale(1.2);box-shadow:0 0 0 6px var(--chip)}
+.st-panels{position:relative;min-height:150px}.st-panel{display:none;flex-direction:column;gap:8px}.st-panel.on{display:flex;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.st-panel h3{font:700 clamp(22px,2.4vw,30px)/1.2 var(--display)}.st-panel p{font-size:19px;color:var(--soft);max-width:34em}
+@media (max-width:640px){.st-dot span{display:none}.st-dot{min-height:44px}.st-dot.cur span{display:block;position:absolute;top:38px;white-space:nowrap}.st-rail{padding-bottom:30px}.st-dot:first-child.cur span{left:0}.st-dot:last-child.cur span{right:0}}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:640px){.g3{grid-template-columns:1fr}}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:1020px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.g4{grid-template-columns:1fr}}
+.nav a{white-space:nowrap}@media (min-width:981px) and (max-width:1140px){.nav{gap:18px;font-size:15px}}
+.st-line i{width:var(--p,0%)}
+.st-right{display:flex;flex-direction:column;gap:20px;min-width:0}
+.st-panel.on{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+.st-pic{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--soft);font-weight:600}
+.st-pic img{width:100%;height:100%;object-fit:cover}.st-pic.brandpic{background:var(--grad)}.st-pic.apppic img{object-fit:contain;padding:14px 0}
+.st-txt{display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){.st-panel.on{grid-template-columns:1fr}}
+@media (min-width:761px){.story{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;max-width:none;align-items:start}
+.st-rail{display:flex;flex-direction:column;gap:4px}
+.st-line{left:12px;right:auto;top:26px;bottom:26px;width:2px;height:auto}.st-line i{width:100%;height:var(--p,0%);transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.st-dot{flex-direction:row;justify-content:flex-start;gap:14px;min-height:52px;text-align:left;font-size:16px}}
+.acc{display:flex;flex-direction:column;gap:12px;max-width:980px}
+.acc details{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:18px 60px 18px 22px;position:relative;min-height:48px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:28px;line-height:1;color:var(--marine-700);transition:transform .3s ease}
+.acc details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.acc summary b{font-size:19px;font-weight:600}.acc summary span{color:var(--soft);font-size:15px}
+.acc-body{padding:4px 22px 22px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+div.net{cursor:default}
+.st-pic.team4{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff}.st-pic.team4 img{aspect-ratio:auto;min-height:0}
+.st-pic.mtpic{flex-direction:column;gap:8px;color:#fff;text-align:center;padding:20px}.st-pic.mtpic b{font:700 clamp(20px,2.2vw,28px)/1.25 var(--display)}.st-pic.mtpic span{color:var(--mist);font-weight:500;font-size:17px}
+.st-pic.team4{background:var(--chip);padding:14px;gap:10px}.st-pic.team4 img{clip-path:circle(46% at 50% 50%);object-fit:cover}
+.st-pic.team4{aspect-ratio:auto;padding:22px 14px;gap:18px 10px;background:var(--ground)}
+.st-pic.team4 figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.st-pic.team4 img{width:min(62%,150px);height:auto;aspect-ratio:1;border-radius:50%;clip-path:none;object-fit:cover;margin-bottom:8px;box-shadow:0 0 0 4px #fff,0 8px 20px rgba(15,31,69,.14)}
+.st-pic.team4 b{font-weight:600;font-size:16px;color:var(--marine-900)}.st-pic.team4 span{font-size:14px;color:var(--soft);font-weight:500}
+.st-pic.mtpic{position:relative;gap:10px}
+.st-pic.mtpic::before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03)}
+.st-pic.mtpic>*{position:relative}
+.st-pic.mtpic b{font:700 clamp(28px,3.3vw,44px)/1.1 var(--display);letter-spacing:-.01em}
+.st-pic.mtpic b.mh{display:flex;align-items:center;gap:12px}
+.st-pic.mtpic i{font-style:normal;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.st-pic.mtpic span{font-style:italic;margin-top:10px;font-size:18px}
+
+.st-pic.plate{position:relative;flex-direction:column;gap:6px;background:var(--grad);color:#fff;text-align:center;padding:28px;font-weight:400}
+.st-pic.plate::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.18);border-radius:11px;pointer-events:none}
+.st-pic.plate b{font:700 clamp(28px,3.1vw,42px)/1.1 var(--display);letter-spacing:-.01em}
+.st-pic.plate i{font-style:normal;font-weight:300;font-size:26px;line-height:1;opacity:.55;margin:2px 0}
+.st-pic.plate span{margin-top:14px;font-size:15px;font-weight:400;letter-spacing:.01em;opacity:.7}
+.st-pic.team4{background:var(--grad);padding:26px 14px}
+.st-pic.team4 b{color:#fff}.st-pic.team4 span{color:var(--mist)}
+.st-pic.team4 img{box-shadow:0 0 0 3px rgba(255,255,255,.92),0 10px 24px rgba(6,14,38,.35)}
+
+.st-pic.plate i,.st-pic.plate span{font-family:var(--display);font-weight:700}
+.st-pic.plate span{font-size:14px;letter-spacing:0}
+
+.st-pic.plate.mc .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%;opacity:.3;pointer-events:none}
+.st-pic.plate.mc b,.st-pic.plate.mc span{position:relative;text-shadow:0 0 18px rgba(15,31,69,.9),0 0 6px rgba(15,31,69,.8)}
+
+.st-pic.bdone{background:var(--grad)}.st-pic.apppic{background:var(--grad)}
+.bdzoom{appearance:none;border:0;padding:0;margin:0;background:none;display:block;width:100%;height:100%;cursor:zoom-in;border-radius:inherit}
+.bdzoom img{object-fit:contain}.bdzoom:focus-visible{outline:3px solid var(--bleu-action,#2F5BEA);outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(15,31,69,.94);display:flex;overflow:auto;padding:16px;cursor:zoom-out;outline:0}
+#lb[hidden]{display:none}
+#lb img{flex:none;max-width:none;margin:auto;width:max(880px,min(100%,calc((100vh - 32px)*1.3333)));height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+
+.st-pic.bdone{aspect-ratio:1920/1095}
+.st-pic.team4{padding:20px 12px;gap:14px 8px}
+.st-pic.team4 img{width:min(44%,96px);margin-bottom:6px;box-shadow:0 0 0 3px rgba(255,255,255,.92),0 8px 18px rgba(6,14,38,.3)}
+.st-pic.team4 b{font-size:15px}.st-pic.team4 span{font-size:13px}
+
+.langs{gap:2px}.langs button{background:none;border:0;color:var(--mist);font:600 14px var(--body);cursor:pointer;min-width:38px;min-height:44px;padding:0}.langs button[aria-pressed="true"]{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.seg a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;color:#fff;font:600 15px var(--body);white-space:nowrap}.seg a:hover{text-decoration:none}.seg a[aria-current="true"]{background:#fff;color:var(--marine-900)}
+@media (max-width:420px){.seg a{padding:0 13px;font-size:14px}}
+.hero .pic .fan{position:relative;width:min(100%,520px);aspect-ratio:1/1.03;animation:float 7s ease-in-out infinite}
+.hero .pic .fan img{position:absolute;width:44%;max-width:none;animation:none;filter:drop-shadow(0 22px 36px rgba(0,0,0,.35))}
+.hero .pic .fan img:nth-child(1){left:1%;top:13%;transform:rotate(-8deg)}.hero .pic .fan img:nth-child(3){right:1%;top:13%;transform:rotate(8deg)}.hero .pic .fan img:nth-child(2){left:28%;top:1%;z-index:2}
+.phero .pic{flex:1 1 300px;display:flex;justify-content:center}
+.pro .sc-stage{aspect-ratio:520/1095}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.prize{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}.prize img{border-radius:20px;width:100%}
+@media (max-width:760px){.prize{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.tl li{position:relative;display:flex;flex-direction:column;gap:2px}.tl li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--marine-700)}
+.tl li.now::before{background:var(--marine-700)}.tl b{color:var(--marine-700)}.tl span{color:var(--soft)}
+</style>
+<header class="top">
+<div class="wrap">
+<a aria-label="MonacHub, retour à l’accueil" class="brand" data-t="t1" data-ta="aria-label:t375" href="#accueil"><svg aria-hidden="true" viewbox="0 0 220 97"><polygon points="74.9 76.52 113.59 37.83 113.59 5.73 74.9 44.42 36.22 5.73 36.22 37.83 58.85 60.47 74.9 76.52"></polygon><path d="M0,96.31c7.46-2.53,15.04-4.82,22.7-6.88V0H0v96.31Z"></path><path d="M149.81,0h-22.7v76.61c7.62.13,15.19.48,22.7,1.06V0Z"></path><path d="M197.3,0v32.86h-33.98v22.7h33.98v28.9c7.66,1.6,15.22,3.44,22.7,5.5V0h-22.7Z"></path></svg>MonacHub</a>
+<nav aria-label="Navigation principale" class="nav" data-ta="aria-label:t376" id="nav">
+<a data-nav="accueil" data-t="t2" href="#accueil">Je réserve</a>
+<a data-nav="etablissement" data-t="t3" href="#etablissement">J’ai un établissement</a>
+<a data-nav="partenaires" data-t="t4" href="#partenaires">Partenaires</a>
+<a data-nav="monaco" data-t="t5" href="#monaco">Notre histoire</a>
+<a data-nav="contact" data-t="t6" href="#contact">Contact</a>
+</nav>
+<div class="side">
+<div aria-label="Langue du site" class="langs" data-ta="aria-label:t377" role="group"><button aria-pressed="true" data-lang="fr" type="button">FR</button><button aria-pressed="false" data-lang="en" type="button">EN</button><button aria-pressed="false" data-lang="it" type="button">IT</button></div>
+<button aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu" class="burger" data-ta="aria-label:t378" id="burger" type="button"><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+</header>
+<main style="overflow-x:clip">
+<style>
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-block:clamp(32px,4vw,48px) clamp(56px,7vw,88px)}
+.hero .txt{flex:1 1 440px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}.hero .pic{flex:1 1 380px;display:flex;justify-content:center}.hero .pic img{width:100%;max-width:600px}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.seg button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:transparent;color:#fff;font:600 15px var(--body);cursor:pointer}.seg button[aria-pressed="true"]{background:#fff;color:var(--marine-900)}
+.seg.dark{background:var(--ground);border-color:var(--line)}.seg.dark button{color:var(--ink)}.seg.dark button[aria-pressed="true"]{background:var(--marine-700);color:#fff}
+.store{display:flex;flex-direction:column;justify-content:center;min-width:160px;min-height:56px;padding:6px 20px;border:1px solid rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.08)}.store small{font-size:12px;color:var(--mist)}.store b{font-size:18px;font-weight:600;line-height:1.2}
+.when{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--mist)}.when::before{content:"";width:8px;height:8px;border-radius:50%;background:#7CE0C3}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;font-weight:600}.links a{color:#fff;padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start;margin-top:8px}
+.sc-phone{position:sticky;top:96px;display:flex;flex-direction:column;align-items:center;gap:16px;padding-block:8px}
+.sc-stage{position:relative;width:min(300px,calc((100vh - 220px)*.457));min-width:168px;aspect-ratio:520/1137}
+.sc-stage::before{content:"";position:absolute;inset:6% -26%;border-radius:50%;background:radial-gradient(closest-side,rgba(47,91,234,.2),transparent)}
+.shot{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(22px) scale(.97);transition:opacity .45s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.shot.past{transform:translateY(-22px) scale(.97)}.shot.on{opacity:1;transform:none}
+.sc-meter{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--marine-700);font-variant-numeric:tabular-nums}
+.sc-bar{width:120px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.sc-bar i{display:block;height:100%;background:var(--action);transform-origin:left;transform:scaleX(0)}
+.sc-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--marine-700);font:600 18px var(--body);cursor:pointer}
+.sc-steps{list-style:none;margin:0;padding:0}
+.sc-step{min-height:clamp(300px,58vh,500px);display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.28;transform:translateX(18px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.sc-step.on{opacity:1;transform:none}
+.sc-step .num{font-size:15px;letter-spacing:.08em}.sc-step h3{font:700 clamp(24px,2.6vw,34px)/1.2 var(--display)}.sc-step p{font-size:19px;color:var(--soft);max-width:26em}
+@media (max-width:760px){
+.scrolly{grid-template-columns:1fr;gap:0}
+.sc-phone{top:72px;z-index:2;background:var(--ground);padding:14px 0 10px;gap:8px;box-shadow:0 16px 16px -8px var(--ground)}
+.sc-stage{width:min(190px,calc(44vh*.457))}
+.sc-step{min-height:clamp(230px,38vh,330px);text-align:center;align-items:center;transform:translateY(14px)}.sc-step p{font-size:17px}
+}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero [data-face]>*,.phead .wrap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero [data-face]>*:nth-child(2),.phead .wrap>*:nth-child(2){animation-delay:.08s}.hero [data-face]>*:nth-child(3){animation-delay:.16s}.hero [data-face]>*:nth-child(4){animation-delay:.24s}.hero [data-face]>*:nth-child(5){animation-delay:.32s}
+.hero .pic{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}.hero .pic img{animation:float 7s ease-in-out infinite}
+.door,.net,.venue,.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.door:hover,.net:hover,.venue:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,31,69,.12)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.fl{transform:translateX(-44px)}.rv.fr{transform:translateX(44px)}.rv.in{opacity:1;transform:none}
+.num{font-weight:700;color:var(--action);min-width:26px}
+.sectors{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+@media (max-width:640px){.sectors{grid-template-columns:1fr 1fr;gap:12px}.sectors .card{padding:16px}.sectors h3{font-size:17px}.sectors p{font-size:14px}.trio img{width:160px}}
+.duo{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,56px)}.duo>*{flex:1 1 380px;min-width:0}
+.trio .card{padding:30px 26px 26px;gap:12px}.trio img{width:200px;margin:auto auto 0;padding-top:10px}
+.checks{display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0}.checks li{display:flex;gap:12px}.checks li::before{content:"✓";color:#12806F;font-weight:700}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.tile{border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:18px 20px}.tile b{display:block;font-weight:600}.tile span{color:var(--mist);font-size:15px}
+.slots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.slot{aspect-ratio:3/2;border:1.5px dashed #8C99BD;border-radius:16px;background:var(--ground);display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;font-weight:600;text-align:center;padding:8px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}.more{font-weight:600;padding:10px 0}
+.faq{display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.faq h3{font-size:18px}.faq p{color:var(--soft);margin-top:6px}
+.cta{background:var(--grad);color:#fff;border-radius:28px;padding:clamp(44px,7vw,72px) clamp(22px,4vw,40px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}.cta .lead{color:var(--mist)}
+</style>
+<section class="view on" id="v-accueil">
+<div class="marine hero"><div class="wrap">
+<div class="txt">
+<div aria-label="Vous êtes" class="seg" data-ta="aria-label:t379" role="group"><a aria-current="true" data-t="t7" href="#accueil">Je réserve</a><a data-t="t8" href="#etablissement">J’ai un établissement</a></div>
+<h1 data-t="t9">Tout Monaco se réserve ici.</h1>
+<p class="lead" data-t="t10">En moins de 60 secondes, vous réservez une table, un soin, un cours de sport ou un service à domicile dans une seule application et tout cela gratuitement.</p>
+<span class="when" data-t="t11">Sortie au premier trimestre 2027</span>
+<div class="row"><div class="store"><small data-t="t12">Bientôt sur</small><b data-t="t13">App Store</b></div><div class="store"><small data-t="t14">Bientôt sur</small><b data-t="t15">Google Play</b></div></div>
+<div class="links"><a data-t="t16" href="https://youtu.be/PekSy_a7ECk">Voir MonacHub en vidéo</a></div>
+</div>
+<div class="pic"><div class="fan">
+<img alt="Liste des restaurants, avec le Restaurant de Monaco en tête" data-ta="alt:t380" height="1137" src="assets/app-liste.webp" width="520"/>
+<img alt="Accueil de l’application : suggestions, catégories et recherche" data-ta="alt:t381" height="1137" src="assets/app-accueil.webp" width="520"/>
+<img alt="Écran Votre réservation est confirmée" data-ta="alt:t382" height="1137" src="assets/app-confirmation.webp" width="520"/>
+</div></div>
+</div></div>
+<div class="band ground"><div class="wrap">
+<div class="stack" style="gap:12px"><h2 data-t="t17">Une réservation, du début à la fin.</h2><p class="lead" data-t="t18">Faites défiler. L’application avance avec vous.</p></div>
+<div class="scrolly">
+<div class="sc-phone">
+<div class="sc-stage">
+<img alt="Accueil de l’application : suggestions, catégories et recherche" class="shot on" data-ta="alt:t383" height="1137" src="assets/app-accueil.webp" width="520"/>
+<img alt="Écran Explorer par catégorie : restaurants, beauté, sports, épiceries, électricien, shopping" class="shot" data-ta="alt:t384" height="1137" src="assets/app-service.webp" width="520"/>
+<img alt="Fiche du Restaurant de Monaco avec l’onglet Faire une réservation" class="shot" data-ta="alt:t385" height="1137" src="assets/app-fiche.webp" width="520"/>
+<img alt="Écran Confirmer la réservation : jeudi 5 janvier, 11 h 30, deux personnes" class="shot" data-ta="alt:t386" height="1137" src="assets/app-reservation.webp" width="520"/>
+<img alt="Écran Votre réservation est confirmée" class="shot" data-ta="alt:t387" height="1137" src="assets/app-confirmation.webp" width="520"/>
+<img alt="Agenda : la réservation MonacHub du jeudi 5 janvier et deux rendez-vous personnels" class="shot" data-ta="alt:t388" height="1137" src="assets/app-agenda.webp" width="520"/>
+</div>
+<div class="sc-meter"><button aria-label="Étape précédente" class="sc-nav sc-prev" data-t="t19" data-ta="aria-label:t389" type="button">←</button><span class="sc-count">01 / 06</span><span class="sc-bar"><i class="sc-fill"></i></span><button aria-label="Étape suivante" class="sc-nav sc-next" data-t="t20" data-ta="aria-label:t390" type="button">→</button></div>
+</div>
+<ol class="sc-steps">
+<li class="sc-step on"><span class="num">01</span><h3 data-t="t21">Ouvrez MonacHub</h3><p data-t="t22">Des suggestions pour vous, toutes les catégories de services réservables, la carte, votre agenda personnalisé et votre réseau. Tout part du premier écran.</p></li>
+<li class="sc-step"><span class="num">02</span><h3 data-t="t23">Choisissez un service</h3><p data-t="t24">Restauration, bien-être, sport, services à domicile. Toutes les catégories sont sur un seul écran : vous touchez celle qui vous intéresse.</p></li>
+<li class="sc-step"><span class="num">03</span><h3 data-t="t25">Choisissez l’établissement</h3><p data-t="t26">Photos, description, horaires, avis. Tout est sur la fiche, avec l’onglet pour réserver.</p></li>
+<li class="sc-step"><span class="num">04</span><h3 data-t="t27">Choisissez la date et confirmez</h3><p data-t="t28">Le jour, l’heure, le nombre de personnes, un mot pour le service. Vous validez.</p></li>
+<li class="sc-step"><span class="num">05</span><h3 data-t="t29">C’est confirmé</h3><p data-t="t30">La confirmation s’affiche. Un geste pour l’ajouter à votre calendrier ou la partager.</p></li>
+<li class="sc-step"><span class="num">06</span><h3 data-t="t31">Retrouvez-la dans votre agenda</h3><p data-t="t32">Jeudi 5 janvier, 11 h 30, Restaurant de Monaco. Votre réservation porte le logo MH, à côté de vos rendez-vous personnels.</p></li>
+</ol>
+</div>
+</div></div>
+<div class="band"><div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:12px"><h2 data-t="t33">Si ça se réserve, c’est dans MonacHub.</h2><p class="lead" data-t="t34">Une seule application pour toutes vos réservations en Principauté.</p></div>
+<div class="grid sectors">
+<div class="card"><h3 data-t="t35">La restauration</h3><p class="soft" data-t="t36">Restaurants, bars et rooftops, plages, brunchs.</p></div>
+<div class="card"><h3 data-t="t37">Le bien-être</h3><p class="soft" data-t="t38">Coiffeurs et barbiers, beauté et ongles, massages et spas.</p></div>
+<div class="card"><h3 data-t="t39">Le sport</h3><p class="soft" data-t="t40">Salles, cours collectifs, coachs personnels.</p></div>
+<div class="card"><h3 data-t="t41">Les loisirs et la culture</h3><p class="soft" data-t="t42">Musées, spectacles, activités.</p></div>
+<div class="card"><h3 data-t="t43">Les événements</h3><p class="soft" data-t="t44">Soirées, concerts, grands rendez-vous de la Principauté.</p></div>
+<div class="card"><h3 data-t="t45">Les services à domicile</h3><p class="soft" data-t="t46">Plombier, électricien, professeur particulier et tous ceux qui se déplacent chez vous.</p></div>
+</div>
+</div></div>
+<div class="band ground trio"><div class="wrap stack" style="gap:32px">
+<div class="stack" style="gap:12px"><h2 data-t="t47">Même à Monaco, le temps ne s’achète pas.</h2><p class="lead" data-t="t48">Alors MonacHub vous en fait gagner, de quatre façons.</p></div>
+<div class="grid g4">
+<div class="card"><h3 data-t="t49">Un concierge privé</h3><p class="soft" data-t="t50">Dites ce dont vous avez envie. L’assistant IA propose et va jusqu’à croiser les disponibilités du praticien avec celles de votre agenda pour vous trouver le créneau parfait.</p><img alt="Conversation avec l’assistant IA" data-ta="alt:t391" height="1137" src="assets/app-ia.webp" width="520"/></div>
+<div class="card"><h3 data-t="t51">Réserver à plusieurs</h3><p class="soft" data-t="t52">Vous invitez vos proches depuis la réservation. Chacun accepte en un geste et la conversation de groupe s’ouvre.</p><img alt="Invitation à une réservation partagée dans une conversation" data-ta="alt:t392" height="1137" src="assets/app-partage.webp" width="520"/></div>
+<div class="card"><h3 data-t="t53">Le partage de l’addition</h3><p class="soft" data-t="t54">Vous choisissez comment diviser : à parts égales, par montant ou selon ce que chacun a commandé. Chaque convive voit sa part.</p><img alt="Écran Comment diviser, avec trois modes de partage et la part de chaque convive" data-ta="alt:t393" height="1137" src="assets/app-addition.webp" width="520"/></div>
+<div class="card"><h3 data-t="t55">Les adresses de vos proches</h3><p class="soft" data-t="t56">Sur la carte, la note de chaque lieu et les recommandations de votre réseau.</p><img alt="Carte des établissements, avec les lieux aimés par vos proches" data-ta="alt:t394" height="1137" src="assets/app-carte.webp" width="520"/></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap"><div class="vault">
+<div class="stack" style="gap:16px"><h2 data-t="t57">Vos données restent à Monaco.</h2><p class="lead" data-t="t58">Toutes les données de MonacHub sont hébergées et stockées en Principauté.</p></div>
+<div class="vgrid">
+<div class="vtile"><div class="vh"><i><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><rect height="7" rx="2" width="18" x="3" y="4"></rect><rect height="7" rx="2" width="18" x="3" y="13"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></i><b data-t="t59">Hébergées à Monaco</b></div><span data-t="t60">Serveurs et stockage en Principauté.</span></div>
+<div class="vtile"><div class="vh"><i><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></i><b data-t="t61">Zéro publicité</b></div><span data-t="t62">Vos données ne sont ni revendues ni utilisées pour vous cibler.</span></div>
+<div class="vtile"><div class="vh"><i><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M3 3l18 18"></path><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 8.5 4.2 9.5 6-.4.8-1.3 2-2.6 3.2M6.3 7.6C4.4 8.9 3.1 10.7 2.5 12c1 1.8 4.5 6 9.5 6 1.3 0 2.5-.3 3.6-.7"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></i><b data-t="t63">Aucun suivi</b></div><span data-t="t64">Rien ne vous suit sur d’autres applications ou sites.</span></div>
+<div class="vtile"><div class="vh"><i><svg aria-hidden="true" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l1 12a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1l1-12"></path></svg></i><b data-t="t65">Vous gardez la main</b></div><span data-t="t66">Votre compte se supprime depuis l’application, à tout moment.</span></div>
+</div>
+</div></div></div>
+<div class="band"><div class="wrap stack" style="gap:32px">
+<div class="head"><div class="stack" style="gap:10px"><h2 data-t="t67">Nos partenaires</h2><p class="lead" data-t="t68">Les établissements qui rejoignent MonacHub s’afficheront ici.</p></div><a class="more" data-t="t69" href="#partenaires">Voir la page Partenaires →</a></div>
+<div class="slots"><div class="slot" data-t="t70">Logo partenaire</div><div class="slot" data-t="t71">Logo partenaire</div><div class="slot" data-t="t72">Logo partenaire</div><div class="slot" data-t="t73">Logo partenaire</div><div class="slot" data-t="t74">Logo partenaire</div><div class="slot" data-t="t75">Logo partenaire</div></div>
+</div></div>
+<div class="band ground"><div class="wrap duo" style="align-items:flex-start">
+<div class="stack" style="flex:1 1 260px;gap:14px"><h2 data-t="t76">Bon à savoir</h2><p class="soft" data-t="t77">Une autre question ? Écrivez-nous : <a href="mailto:contact@monachub.mc"><b>contact@monachub.mc</b></a></p></div>
+<div class="faq" style="flex:2 1 520px">
+<div><h3 data-t="t78">Quand l’application sort-elle ?</h3><p data-t="t79">Au premier trimestre 2027, sur l’App Store et Google Play. Suivez MonacHub sur les réseaux pour être prévenu.</p></div>
+<div><h3 data-t="t80">Combien ça coûte ?</h3><p data-t="t81">Rien pour les utilisateurs. Les établissements paient un abonnement fixe, sans commission.</p></div>
+<div><h3 data-t="t82">Faut-il un compte pour découvrir les lieux ?</h3><p data-t="t83">Non. Vous parcourez les lieux librement. Le compte sert à réserver et à échanger.</p></div>
+<div><h3 data-t="t84">Que sont les frais de non-présentation ?</h3><p data-t="t85">Certains établissements demandent une carte à la réservation. Rien n’est débité, sauf absence sans annulation dans le délai gratuit.</p></div>
+<div><h3 data-t="t86">Où sont mes données ?</h3><p data-t="t87">À Monaco. Elles ne sont ni revendues ni utilisées pour de la publicité.</p></div>
+<div><h3 data-t="t88">J’ai un établissement. Comment rejoindre MonacHub ?</h3><p data-t="t89">Écrivez-nous dès maintenant à info@monachub.mc. Au lancement, tout se configure dans MonacHub Pro.</p></div>
+</div>
+</div></div>
+<div class="wrap" style="padding-block:clamp(56px,8vw,96px)"><div class="cta">
+<h2 data-t="t90">Rendez-vous au premier trimestre 2027.</h2>
+<p class="lead" data-t="t91">MonacHub et MonacHub Pro arrivent sur iPhone et Android. Encore un peu de patience.</p>
+<div class="row" style="justify-content:center"><a class="btn white" data-t="t92" href="#contact">Suivre le lancement</a><a class="btn ghost" data-t="t93" href="#rejoindre">J’ai un établissement</a></div>
+</div></div>
+</section>
+<style>
+.phead .wrap{padding-block:clamp(40px,6vw,64px) clamp(48px,7vw,80px);display:flex;flex-direction:column;gap:20px}
+.phero .wrap{flex-direction:row;flex-wrap:wrap;align-items:center;gap:40px}.phero .txt{flex:1 1 440px;display:flex;flex-direction:column;gap:24px}
+.price{flex:0 1 400px;background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.price .amt{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px}.price .amt b{font:700 52px/1 var(--display);color:var(--marine-700)}
+.price .save{padding:4px 12px;border-radius:99px;background:#DDF3EC;color:#0B5C4F;font-size:14px;font-weight:600}
+.price hr{border:0;border-top:1px solid var(--line);margin:0;width:100%}
+.feat{display:flex;flex-direction:column;gap:20px}.feat p{color:var(--soft)}
+.who{background:#fff;border-radius:20px;padding:22px;display:flex;align-items:center;gap:18px}.who img{width:72px;height:72px;border-radius:50%;object-fit:cover}.who div{display:flex;flex-direction:column;min-width:0}.who a{font-weight:600;padding:6px 0;overflow-wrap:anywhere}
+form{background:#fff;border-radius:24px;padding:clamp(22px,4vw,32px);display:flex;flex-direction:column;gap:18px}
+.fields{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+input,select,textarea{font:400 16px var(--body);color:var(--ink);border:1px solid #8C99BD;border-radius:12px;padding:12px 14px;min-height:48px;width:100%;background:#fff}
+.note{display:none;background:var(--chip);border-radius:12px;padding:14px 16px;font-size:15px}.note.on{display:block}
+</style>
+<section class="view" id="v-etablissement">
+<div class="marine phead phero hero"><div class="wrap" style="padding-block:clamp(32px,4vw,48px) clamp(48px,7vw,80px)">
+<div class="txt" style="align-items:flex-start">
+<div aria-label="Vous êtes" class="seg" data-ta="aria-label:t395" role="group"><a data-t="t94" href="#accueil">Je réserve</a><a aria-current="true" data-t="t95" href="#etablissement">J’ai un établissement</a></div>
+<h1 data-t="t96" style="font-size:clamp(28px,3.8vw,46px)">Plus de visibilité.<br/>Un accompagnement marketing.<br/>Moins de <span class="nb">no-shows</span>.<br/>Zéro commission.</h1>
+<p class="lead" data-t="t97">MonacHub Pro référence votre établissement sur la seule plateforme pensée pour les résidents et les pendulaires de Monaco. Et nous ne changeons rien à votre façon de travailler.</p>
+<div class="row"><a class="btn white" data-t="t98" href="#rejoindre">Référencer mon établissement</a><a class="btn ghost" data-t="t99" href="mailto:info@monachub.mc">info@monachub.mc</a></div>
+</div>
+<div class="price">
+<div aria-label="Rythme de paiement" class="seg dark" data-ta="aria-label:t396" role="group">
+<button aria-pressed="true" data-bill="an" data-t="t100" type="button">Annuel</button>
+<button aria-pressed="false" data-bill="mois" data-t="t101" type="button">Mensuel</button>
+</div>
+<div class="stack" data-plan="an" style="gap:8px;align-items:flex-start">
+<div class="amt"><b data-t="t102">600 €</b><span class="soft" data-t="t103">HT par an</span></div>
+<span class="save" data-t="t104">Soit 50 € par mois, 300 € d’économie par an</span>
+</div>
+<div class="stack" data-plan="mois" hidden="" style="gap:8px;align-items:flex-start">
+<div class="amt"><b data-t="t105">75 €</b><span class="soft" data-t="t106">HT par mois</span></div>
+<span class="soft" data-t="t107" style="font-size:14px;font-weight:600;padding:4px 0">Soit 900 € sur douze mois</span>
+</div>
+<hr/>
+<ul class="checks"><li data-t="t108">Zéro commission sur vos réservations</li><li data-t="t109">Un prix fixe, quel que soit votre volume</li><li data-t="t110">Gratuit pour vos clients</li></ul>
+</div>
+</div></div>
+<div class="band"><div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:12px"><h2 data-t="t111">Ce que MonacHub vous apporte. Et ce qu’il ne change pas.</h2><p class="lead" data-t="t112">Vous gardez vos outils et vos habitudes. Nous ajoutons des réservations, de la visibilité et de la tranquillité.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<div class="card"><h3 data-t="t113">Grâce à notre application Pro</h3><p class="soft" data-t="t114">Elle se connecte à votre système de réservation : vous n’avez pas un deuxième agenda à tenir. Chaque demande arrive avec le nom du client, l’heure, le nombre de personnes et sa note pour le service.</p></div>
+<div class="card"><h3 data-t="t115">Rien ne change chez vous</h3><p class="soft" data-t="t116">MonacHub se connecte à vos outils par leurs API. Vous gardez votre logiciel, votre équipe garde ses habitudes.</p></div>
+<div class="card"><h3 data-t="t117">De la visibilité en plus</h3><p class="soft" data-t="t118">Votre établissement apparaît devant les résidents, les pendulaires et les visiteurs qui cherchent où réserver à Monaco.</p></div>
+<div class="card"><h3 data-t="t119">Vos nouveautés mises en avant</h3><p class="soft" data-t="t120">Un événement, une nouvelle carte, une nouvelle décoration ? Vous nous le dites, nous le mettons en avant dans l’application.</p></div>
+<div class="card"><h3 data-t="t121">Un accompagnement marketing</h3><p class="soft" data-t="t122">Nous relayons votre actualité sur nos réseaux et dans nos campagnes. Vous restez concentré sur le service.</p></div>
+<div class="card"><h3 data-t="t123">Protégé contre les no-shows</h3><p class="soft" data-t="t124">Empreinte bancaire à la réservation, rappels au client, absence signalée en un geste. Les frais ne s’appliquent que si le client ne vient pas.</p></div>
+</div>
+</div></div>
+<div class="band ground pro"><div class="wrap">
+<div class="stack" style="gap:12px"><h2 data-t="t125">Une journée avec MonacHub Pro.</h2><p class="lead" data-t="t126">Faites défiler. Voici ce que vous voyez, du matin au soir.</p></div>
+<div class="scrolly">
+<div class="sc-phone">
+<div class="sc-stage">
+<img alt="MonacHub Pro : aperçu du jour avec les réservations et les présences à confirmer" class="shot on" data-ta="alt:t397" height="1095" src="assets/pro-accueil.webp" width="520"/>
+<img alt="MonacHub Pro : détail d’une réservation au Restaurant de Monaco" class="shot" data-ta="alt:t398" height="1095" src="assets/pro-detail.webp" width="520"/>
+<img alt="MonacHub Pro : confirmation d’un no-show" class="shot" data-ta="alt:t399" height="1095" src="assets/pro-noshow.webp" width="520"/>
+<img alt="MonacHub Pro : gestion de la carte et des menus" class="shot" data-ta="alt:t400" height="1095" src="assets/pro-carte.webp" width="520"/>
+<img alt="MonacHub Pro : statistiques de réservations sur sept jours" class="shot" data-ta="alt:t401" height="1095" src="assets/pro-stats.webp" width="520"/>
+</div>
+<div class="sc-meter"><button aria-label="Étape précédente" class="sc-nav sc-prev" data-t="t127" data-ta="aria-label:t402" type="button">←</button><span class="sc-count">01 / 05</span><span class="sc-bar"><i class="sc-fill"></i></span><button aria-label="Étape suivante" class="sc-nav sc-next" data-t="t128" data-ta="aria-label:t403" type="button">→</button></div>
+</div>
+<ol class="sc-steps">
+<li class="sc-step on"><span class="num">01</span><h3 data-t="t129">Le matin, votre journée en un coup d’œil</h3><p data-t="t130">Réservations du jour, présences à confirmer, derniers avis. L’essentiel tient sur un écran.</p></li>
+<li class="sc-step"><span class="num">02</span><h3 data-t="t131">Chaque réservation arrive complète</h3><p data-t="t132">Le client, l’heure, le nombre de personnes, sa note pour le service et le prépaiement. Rien à ressaisir.</p></li>
+<li class="sc-step"><span class="num">03</span><h3 data-t="t133">Un client ne vient pas ? Un geste suffit</h3><p data-t="t134">Vous signalez l’absence. L’empreinte bancaire fait le reste, selon la politique que vous avez fixée.</p></li>
+<li class="sc-step"><span class="num">04</span><h3 data-t="t135">Votre carte à jour en deux minutes</h3><p data-t="t136">Un plat, un prix, une photo. Vous modifiez votre carte ou vos prestations depuis votre téléphone.</p></li>
+<li class="sc-step"><span class="num">05</span><h3 data-t="t137">Le soir, vos chiffres sont déjà là</h3><p data-t="t138">Réservations, couverts, taux de présence. Vous suivez votre activité semaine après semaine.</p></li>
+</ol>
+</div>
+</div></div>
+<div class="band marine"><div class="wrap stack" style="gap:28px">
+<div class="stack" style="gap:12px"><h2 data-t="t139">Flexible, modulable et là pour durer.</h2><p class="lead" data-t="t140">Chaque établissement est différent. MonacHub s’adapte au vôtre et continuera d’apporter des solutions qui simplifient vos journées et votre métier.</p></div>
+<div class="tiles g3">
+<div class="tile"><b data-t="t141">Flexible</b><span data-t="t142">Vous activez ce qui vous sert, quand vous le voulez.</span></div>
+<div class="tile"><b data-t="t143">Modulable</b><span data-t="t144">Restaurant, institut, club ou artisan : les réglages suivent votre activité.</span></div>
+<div class="tile"><b data-t="t145">Sur le long terme</b><span data-t="t146">De nouvelles solutions arrivent au fil des saisons, construites pour vous et avec vous.</span></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap stack" style="gap:36px">
+<h2 data-t="t147">Rejoindre MonacHub en trois étapes</h2>
+<div class="grid g3">
+<div class="card tint"><span class="num">01</span><h3 data-t="t148">Écrivez-nous</h3><p class="soft" data-t="t149">Dès aujourd’hui, pour être visible le jour du lancement.</p></div>
+<div class="card tint"><span class="num">02</span><h3 data-t="t150">Installez MonacHub Pro</h3><p class="soft" data-t="t151">Créez votre compte et votre établissement dans l’application.</p></div>
+<div class="card tint"><span class="num">03</span><h3 data-t="t152">Ouvrez vos créneaux</h3><p class="soft" data-t="t153">Services, horaires, équipe. Les réservations arrivent dans votre agenda.</p></div>
+</div>
+</div></div>
+<div class="band ground" id="rejoindre"><div class="wrap duo" style="align-items:flex-start">
+<div class="stack">
+<h2 data-t="t154">Parlons de votre établissement.</h2>
+<p class="lead" data-t="t155">Laissez-nous vos coordonnées. L’un de nous deux vous rappelle pour préparer votre arrivée sur MonacHub.</p>
+<div class="two">
+<div class="who"><img alt="Portrait de Victor Vernin" data-ta="alt:t404" height="440" src="assets/equipe-victor.webp" width="440"/><div><b data-t="t156">Victor Vernin</b><span class="soft" data-t="t157" style="font-size:15px">Co-fondateur</span><a data-t="t158" href="mailto:victor.vernin@monachub.mc">victor.vernin@monachub.mc</a></div></div>
+<div class="who"><img alt="Portrait de Mattieu Möller" data-ta="alt:t405" height="440" src="assets/equipe-mattieu.webp" width="440"/><div><b data-t="t159">Mattieu Möller</b><span class="soft" data-t="t160" style="font-size:15px">Co-fondateur</span><a data-t="t161" href="mailto:mattieu.moller@monachub.mc">mattieu.moller@monachub.mc</a></div></div>
+</div>
+<p class="soft" data-t="t162">Ou directement : <a href="mailto:info@monachub.mc"><b>info@monachub.mc</b></a></p>
+</div>
+<form id="proform" novalidate="">
+<div class="fields">
+<label for="f-etab"><span data-t="t163">Nom de l’établissement</span><input autocomplete="organization" id="f-etab" name="etablissement" type="text"/></label>
+<label for="f-type"><span data-t="t164">Type d’établissement</span><select id="f-type" name="type"><option data-t="t165">Restauration</option><option data-t="t166">Bien-être</option><option data-t="t167">Sport</option><option data-t="t168">Loisirs et culture</option><option data-t="t169">Événements</option><option data-t="t170">Services à domicile</option><option data-t="t171">Autre</option></select></label>
+<label for="f-nom"><span data-t="t172">Votre nom</span><input autocomplete="name" id="f-nom" name="nom" type="text"/></label>
+<label for="f-tel"><span data-t="t173">Téléphone</span><input autocomplete="tel" id="f-tel" name="telephone" type="tel"/></label>
+</div>
+<label for="f-mail"><span data-t="t174">E-mail</span><input autocomplete="email" id="f-mail" name="email" type="email"/></label>
+<label for="f-msg"><span data-t="t175">Votre message (facultatif)</span><textarea id="f-msg" name="message" rows="3"></textarea></label>
+<div><button class="btn" data-t="t176" type="submit">Envoyer ma demande</button></div>
+<p class="note" data-t="t177" id="pronote" role="status">Ceci est une maquette : rien n’a été envoyé. Sur le site en ligne, ce formulaire écrira à info@monachub.mc.</p>
+<p class="soft" data-t="t178" style="font-size:14px">Vos coordonnées servent uniquement à vous recontacter. <a href="https://monachub.mc/fr/privacy/">Politique de confidentialité</a></p>
+</form>
+</div></div>
+</section>
+<!-- PARTENAIRES -->
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px}.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #8C99BD;background:#fff;color:var(--ink);font:600 15px var(--body);cursor:pointer}.filters button[aria-pressed="true"]{background:var(--marine-700);border-color:var(--marine-700);color:#fff}
+.dir{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr))}
+.venue{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.venue .lg{padding:14px;border-bottom:1px solid var(--line)}.venue .slot{aspect-ratio:2/1;border-radius:12px}
+.venue .bd{flex:1;padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}.venue h3{font-size:21px}.venue p{color:var(--soft);font-size:15px}
+.tag{align-self:flex-start;padding:4px 12px;border-radius:99px;background:var(--chip);color:var(--marine-700);font-size:13px;font-weight:600}
+.venue .go{margin-top:auto;padding-top:10px;font-size:15px;font-weight:600;color:var(--action)}
+.join{background:var(--marine-700);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:260px}.join:hover{text-decoration:none;filter:brightness(1.1)}.join strong{font:700 26px/1.25 var(--display)}.join span{color:var(--mist)}
+</style>
+<section class="view" id="v-partenaires" style="background:var(--ground)">
+<div class="marine phead"><div class="wrap">
+<h1 data-t="t179">Nos partenaires</h1>
+<p class="lead" data-t="t180">Les établissements qui ont choisi MonacHub.</p>
+</div></div>
+<div class="wrap stack" style="gap:28px;padding-block:36px clamp(56px,8vw,96px)">
+<div class="head" style="align-items:center">
+<div aria-label="Filtrer par type d’établissement" class="filters" data-ta="aria-label:t406" role="group">
+<button aria-pressed="true" data-cat="tous" data-t="t181" type="button">Tous</button>
+<button aria-pressed="false" data-cat="restauration" data-t="t182" type="button">La restauration</button>
+<button aria-pressed="false" data-cat="bien-etre" data-t="t183" type="button">Le bien-être</button>
+<button aria-pressed="false" data-cat="sport" data-t="t184" type="button">Le sport</button>
+<button aria-pressed="false" data-cat="loisirs" data-t="t185" type="button">Les loisirs</button>
+<button aria-pressed="false" data-cat="services" data-t="t186" type="button">Les services à domicile</button>
+</div>
+<span class="soft" id="count" role="status">7 emplacements</span>
+</div>
+<div class="dir" id="dir">
+<article class="venue" data-cat="restauration"><div class="lg"><div class="slot" data-t="t187">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t188">La restauration</span><h3 data-t="t189">Nom du partenaire</h3><p data-t="t190">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t191">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="restauration"><div class="lg"><div class="slot" data-t="t192">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t193">La restauration</span><h3 data-t="t194">Nom du partenaire</h3><p data-t="t195">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t196">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="bien-etre"><div class="lg"><div class="slot" data-t="t197">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t198">Le bien-être</span><h3 data-t="t199">Nom du partenaire</h3><p data-t="t200">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t201">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="bien-etre"><div class="lg"><div class="slot" data-t="t202">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t203">Le bien-être</span><h3 data-t="t204">Nom du partenaire</h3><p data-t="t205">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t206">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="sport"><div class="lg"><div class="slot" data-t="t207">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t208">Le sport</span><h3 data-t="t209">Nom du partenaire</h3><p data-t="t210">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t211">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="loisirs"><div class="lg"><div class="slot" data-t="t212">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t213">Les loisirs</span><h3 data-t="t214">Nom du partenaire</h3><p data-t="t215">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t216">Voir sur la carte →</span></div></article>
+<article class="venue" data-cat="services"><div class="lg"><div class="slot" data-t="t217">Logo partenaire</div></div><div class="bd"><span class="tag" data-t="t218">Les services à domicile</span><h3 data-t="t219">Nom du partenaire</h3><p data-t="t220">Adresse du partenaire, 98000 Monaco</p><span class="go" data-t="t221">Voir sur la carte →</span></div></article>
+<a class="join" href="#rejoindre"><strong data-t="t222">Votre établissement a sa place ici.</strong><span data-t="t223">75 € HT par mois, ou 600 € HT par an. Zéro commission.</span><b data-t="t224">Rejoindre MonacHub →</b></a>
+</div>
+<p class="soft" data-t="t225" style="font-size:14px">Emplacements de démonstration. Chaque fiche sera remplie avec le logo, le nom, le type et l’adresse du partenaire.</p>
+</div>
+</section>
+<!-- MONACO -->
+<style>
+.lift{margin-top:-56px}.lift .card{border-color:var(--line);box-shadow:0 10px 30px rgba(15,31,69,.08)}
+.fig{font:700 clamp(34px,4vw,44px)/1.1 var(--display);color:var(--marine-700)}
+.team .card{align-items:center;text-align:center;border-radius:24px;padding:28px 22px;gap:6px}.team img{width:128px;height:128px;border-radius:50%;object-fit:cover;margin-bottom:10px}.team .role{font-weight:600;color:var(--marine-700)}.team p{color:var(--soft);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.tabs button{min-height:48px;padding:0 4px;margin-right:22px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--soft);font:600 17px var(--body);cursor:pointer}.tabs button[aria-selected="true"]{color:var(--marine-700);border-bottom-color:var(--marine-700)}
+.panel{max-width:760px;display:flex;flex-direction:column;gap:16px}
+.ctarow{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:left;gap:24px 40px}.ctarow>div{flex:1 1 320px;display:flex;flex-direction:column;gap:10px}
+</style>
+<section class="view" id="v-monaco">
+<div class="marine phead"><div class="wrap" style="padding-bottom:clamp(96px,11vw,128px)">
+<h1 data-t="t226">Une idée née à Monaco, pensée pour Monaco.</h1>
+<p class="lead" data-t="t227">MonacHub a pour ambition de réunir sur une seule plateforme tous les commerces et services de la Principauté. Pour simplifier le quotidien de ceux qui y vivent, y travaillent ou la visitent, leur faire gagner du temps et les aider à découvrir tout ce que Monaco propose.</p>
+</div></div>
+<div class="wrap lift stack" style="gap:14px">
+<div class="grid g3">
+<div class="card"><span class="fig" data-n="7998">7 998</span><p class="soft" data-t="t228">établissements en activité en Principauté, tous secteurs confondus</p></div>
+<div class="card"><span class="fig" data-n="104000">104 000</span><p class="soft" data-t="t229">résidents et pendulaires présents chaque jour en Principauté</p></div>
+<div class="card"><span class="fig" data-n="907826">907 826</span><p class="soft" data-t="t230">nuitées de visiteurs par an</p></div>
+</div>
+<span class="soft" data-t="t231" style="font-size:14px">Source : IMSEE. Établissements au 31 décembre 2025 ; résidents, pendulaires et nuitées : Monaco en Chiffres 2026.</span>
+</div>
+<div class="band"><div class="wrap stack" style="gap:36px">
+<h2 data-t="t232">Ce que MonacHub apporte à la Principauté</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
+<div class="card tint"><h3 data-t="t233">Des commerces plus visibles</h3><p class="soft" data-t="t234">Du plus installé au plus récent, chaque établissement monégasque se présente aux résidents, aux pendulaires et aux visiteurs.</p></div>
+<div class="card tint"><h3 data-t="t235">Une digitalisation à la portée de tous</h3><p class="soft" data-t="t236">Réservation en ligne, agenda, paiement : un commerce passe au numérique sans rien développer, pour un abonnement fixe et sans commission.</p></div>
+<div class="card tint"><h3 data-t="t237">Des données qui restent en Principauté</h3><p class="soft" data-t="t238">Toutes les données de MonacHub sont hébergées et stockées à Monaco.</p></div>
+<div class="card tint"><h3 data-t="t239">Un accueil à la hauteur</h3><p class="soft" data-t="t240">Le visiteur qui arrive pour deux jours réserve sa table, son soin et sa séance de sport depuis une seule application.</p></div>
+<div class="card tint"><h3 data-t="t241">Moins de créneaux perdus</h3><p class="soft" data-t="t242">Dans la restauration, environ une réservation sur dix n’est pas honorée. L’empreinte bancaire divise ces absences par trois : des tables occupées et moins de gaspillage.</p></div>
+<div class="card tint"><h3 data-t="t243">Une économie locale qui tourne</h3><p class="soft" data-t="t244">L’hébergement et la restauration ont réalisé 1,1 milliard d’euros de chiffre d’affaires en 2024, un record. Chaque créneau rempli, c’est de l’activité en plus pour les commerces de la Principauté.</p></div>
+</div>
+<p class="soft" data-t="t245" style="font-size:15px">Sources : IMSEE, Focus Hébergement et restauration 2024 ; Lightspeed et IntoTheMinds pour les réservations non honorées.</p>
+</div></div>
+<div class="band ground team"><div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:12px"><h2 data-t="t246">L’équipe</h2><p class="lead" data-t="t247">Deux fondateurs enfants du pays et deux partenaires qui construisent MonacHub avec eux.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+<article class="card"><img alt="Portrait de Victor Vernin" data-ta="alt:t407" height="440" src="assets/equipe-victor.webp" width="440"/><h3 data-t="t248">Victor Vernin</h3><span class="role" data-t="t249">Co-fondateur · CEO</span><p data-t="t250">Finance et tech</p></article>
+<article class="card"><img alt="Portrait de Mattieu Möller" data-ta="alt:t408" height="440" src="assets/equipe-mattieu.webp" width="440"/><h3 data-t="t251">Mattieu Möller</h3><span class="role" data-t="t252">Co-fondateur</span><p data-t="t253">Marketing et développement commercial</p></article>
+<article class="card"><img alt="Portrait de Lucas Kacem" data-ta="alt:t409" height="440" src="assets/equipe-lucas.webp" width="440"/><h3 data-t="t254">Lucas Kacem</h3><span class="role" data-t="t255">CTO</span><p data-t="t256">Dirigeant de Digital Unicorn, qui développe l’application</p></article>
+<article class="card"><img alt="Portrait de Kaïss Sedraoui" data-ta="alt:t410" height="440" src="assets/equipe-kaiss.webp" width="440"/><h3 data-t="t257">Kaïss Sedraoui</h3><span class="role" data-t="t258">CMO</span><p data-t="t259">Dirigeant de Shake Your Bizz, agence de marketing</p></article>
+</div>
+</div></div>
+<div class="band"><div class="wrap stack" style="gap:28px">
+<div aria-label="À propos de MonacHub" class="tabs" data-ta="aria-label:t411" role="tablist">
+<button aria-controls="p-histoire" aria-selected="true" data-t="t260" id="t-histoire" role="tab" type="button">Le parcours</button>
+<button aria-controls="p-prix" aria-selected="false" data-t="t261" id="t-prix" role="tab" type="button">Distinctions</button>
+<button aria-controls="p-presse" aria-selected="false" data-t="t262" id="t-presse" role="tab" type="button">Presse</button>
+</div>
+<div aria-labelledby="t-histoire" class="panel" id="p-histoire" role="tabpanel" style="max-width:none">
+<h2 data-t="t263">De deux amis à une application.</h2>
+<div class="story" id="story">
+<div aria-label="Les étapes de notre histoire" class="st-rail" data-ta="aria-label:t412" role="group"><span class="st-line"><i id="stfill"></i></span>
+<button aria-pressed="true" class="st-dot on" data-i="0" type="button"><i></i><span data-t="t264">Les débuts</span></button>
+<button aria-pressed="false" class="st-dot" data-i="1" type="button"><i></i><span data-t="t265">L’idée</span></button>
+<button aria-pressed="false" class="st-dot" data-i="2" type="button"><i></i><span data-t="t266">La société</span></button>
+<button aria-pressed="false" class="st-dot" data-i="3" type="button"><i></i><span data-t="t267">L’équipe</span></button>
+<button aria-pressed="false" class="st-dot" data-i="4" type="button"><i></i><span data-t="t268">Le prix</span></button>
+<button aria-pressed="false" class="st-dot" data-i="5" type="button"><i></i><span data-t="t269">MonacoTech</span></button>
+<button aria-pressed="false" class="st-dot" data-i="6" type="button"><i></i><span data-t="t270">La sortie</span></button>
+</div>
+<div class="st-right"><div aria-live="polite" class="st-panels">
+<div class="st-panel on"><div class="st-pic plate mc"><img alt="" class="bg" height="576" loading="lazy" src="assets/monaco-trait.webp" width="1024"/><b data-t="t271">Monaco</b><span data-t="t272">Là où tout commence.</span></div><div class="st-txt"><span class="num">01</span><h3 data-t="t273">Deux enfants du pays</h3><p data-t="t274">Victor et Mattieu grandissent à Monaco. Amis depuis le collège, ils connaissent la Principauté par cœur : ses adresses, ses habitudes et ce qui lui manque.</p></div></div>
+<div class="st-panel"><div class="st-pic bdone"><button aria-label="Agrandir la bande dessinée" class="bdzoom" data-ta="aria-label:t413" type="button"><img alt="Bande dessinée en huit cases : Victor attend dix minutes au téléphone, appelle Mattieu et lui annonce une idée ; ils écrivent le projet, valident le dossier MH puis constituent la société." data-src-en="assets/bd-en.webp" data-src-fr="assets/bd-fr.webp" data-src-it="assets/bd-it.webp" data-ta="alt:t414" height="1095" loading="lazy" src="assets/bd-fr.webp" width="1920"/></button></div><div class="st-txt"><span class="num">02</span><h3 data-t="t275">Une idée née d’un agacement</h3><p data-t="t276">Dix minutes au téléphone pour prendre un simple rendez-vous, sans succès. Victor appelle Mattieu : il a une idée. Mattieu, en plein déjeuner avec son père, n’en revient pas : ils en parlaient justement. Dès le lendemain, ils se mettent au travail.</p></div></div>
+<div class="st-panel"><div class="st-pic plate"><svg aria-hidden="true" style="width:132px;fill:#fff" viewbox="0 0 220 97"><polygon points="74.9 76.52 113.59 37.83 113.59 5.73 74.9 44.42 36.22 5.73 36.22 37.83 58.85 60.47 74.9 76.52"></polygon><path d="M0,96.31c7.46-2.53,15.04-4.82,22.7-6.88V0H0v96.31Z"></path><path d="M149.81,0h-22.7v76.61c7.62.13,15.19.48,22.7,1.06V0Z"></path><path d="M197.3,0v32.86h-33.98v22.7h33.98v28.9c7.66,1.6,15.22,3.44,22.7,5.5V0h-22.7Z"></path></svg></div><div class="st-txt"><span class="num">03</span><h3 data-t="t277">Du projet à la société</h3><p data-t="t278">Le projet est montré aux proches puis à des investisseurs. Les retours confirment l’idée. MonacHub devient une société monégasque avec une ambition claire : réunir tout ce qui se réserve en Principauté.</p></div></div>
+<div class="st-panel"><div class="st-pic team4"><figure><img alt="Portrait de Victor Vernin" data-ta="alt:t415" loading="lazy" src="assets/equipe-victor.webp"/><b data-t="t279">Victor Vernin</b><span data-t="t280">Co-fondateur</span></figure><figure><img alt="Portrait de Mattieu Möller" data-ta="alt:t416" loading="lazy" src="assets/equipe-mattieu.webp"/><b data-t="t281">Mattieu Möller</b><span data-t="t282">Co-fondateur</span></figure><figure><img alt="Portrait de Lucas Kacem" data-ta="alt:t417" loading="lazy" src="assets/equipe-lucas.webp"/><b data-t="t283">Lucas Kacem</b><span data-t="t284">CTO</span></figure><figure><img alt="Portrait de Kaïss Sedraoui" data-ta="alt:t418" loading="lazy" src="assets/equipe-kaiss.webp"/><b data-t="t285">Kaïss Sedraoui</b><span data-t="t286">CMO</span></figure></div><div class="st-txt"><span class="num">04</span><h3 data-t="t287">Deux rencontres qui comptent</h3><p data-t="t288">En chemin, MonacHub croise de nombreuses sociétés et de nombreuses personnes. Deux rencontres marquent Victor et Mattieu. Lucas Kacem dirige Digital Unicorn et prend en main le développement. Kaïss Sedraoui dirige Shake Your Bizz et s’occupe du marketing.<br/>Les discussions durent, la vision est la même. Victor et Mattieu leur proposent de rejoindre l’équipe. Ils disent oui.</p></div></div>
+<div class="st-panel"><div class="st-pic"><img alt="Remise du Prix du Gouvernement Princier sur la scène de l’Espace Léo Ferré" data-ta="alt:t419" loading="lazy" src="assets/story-prix.webp"/></div><div class="st-txt"><span class="num">05</span><h3 data-t="t289">Concours de Création d’Entreprise</h3><p data-t="t290">Le 1er décembre 2026, neuf finalistes présentent leur projet sur la scène de l’Espace Léo Ferré. Le jury désigne MonacHub : premier prix du 31e Concours de Création d’Entreprise de la Jeune Chambre Économique de Monaco.<br/>Le Prix du Gouvernement Princier nous est remis par M. Frédéric Cottalorda, Conseiller de Gouvernement-Ministre des Finances et de l’Économie.</p></div></div>
+<div class="st-panel"><div class="st-pic plate"><b data-t="t291">MonacoTech</b><i data-t="t292">×</i><b data-t="t293">MonacHub</b><span data-t="t294">(Enfin, on l’espère…)</span></div><div class="st-txt"><span class="num">06</span><h3 data-t="t295">Cap sur MonacoTech</h3><p data-t="t296">MonacHub est candidat à l’incubateur MonacoTech et passe les premières étapes de sélection. Nous attendons encore la réponse.</p></div></div>
+<div class="st-panel"><div class="st-pic apppic"><img alt="Accueil de l’application : suggestions, catégories et recherche" data-ta="alt:t420" loading="lazy" src="assets/app-accueil.webp"/></div><div class="st-txt"><span class="num">07</span><h3 data-t="t297">Rendez-vous au premier trimestre 2027</h3><p data-t="t298">MonacHub et MonacHub Pro arrivent sur l’App Store et Google Play. Le début de l’histoire.</p></div></div>
+</div>
+<div class="row"><button aria-label="Étape précédente" class="sc-nav" data-t="t299" data-ta="aria-label:t421" id="stprev" type="button">←</button><button aria-label="Étape suivante" class="sc-nav" data-t="t300" data-ta="aria-label:t422" id="stnext" type="button">→</button></div></div>
+</div>
+</div>
+<div aria-labelledby="t-prix" hidden="" id="p-prix" role="tabpanel">
+<div class="acc">
+<details open=""><summary><b data-t="t301">Prix du Gouvernement Princier 2026</b><span data-t="t302">Premier prix du Concours de Création d’Entreprise · 1er décembre 2026</span></summary>
+<div class="acc-body prize"><img alt="Remise du premier prix du Concours de Création d’Entreprise de la Jeune Chambre Économique de Monaco, avec le trophée et le chèque" data-ta="alt:t423" height="675" src="assets/distinction.webp" width="1200"/>
+<p class="lead" data-t="t303">Premier prix du 31e Concours de Création d’Entreprise de la Jeune Chambre Économique de Monaco. Il a été remis à l’Espace Léo Ferré par M. Frédéric Cottalorda, Conseiller de Gouvernement-Ministre des Finances et de l’Économie.</p></div></details>
+<details><summary><b data-t="t304">MonacoTech</b><span data-t="t305">Candidature en cours</span></summary>
+<div class="acc-body"><p class="lead" data-t="t306">MonacHub est candidat à l’incubateur de la Principauté et passe les étapes de sélection. Le résultat sera annoncé ici.</p></div></details>
+</div>
+</div>
+<div aria-labelledby="t-presse" hidden="" id="p-presse" role="tabpanel">
+<div class="stack" style="gap:24px">
+<h2 data-t="t307">Ils parlent de MonacHub.</h2>
+<div class="grid g3">
+<a class="net" href="https://www.sophianet.com/article/concours-creation-entreprise-jcem-monac-hub"><b data-t="t308">Sophianet</b><span data-t="t309">« Le concours de création d’entreprise JCEM sacre MonacHub »</span><em data-t="t310">5 décembre 2026 · Lire →</em></a>
+<a class="net" href="https://www.rivieraradio.mc/article/four-businesses-recognised-at-monacos-2026-business-creation-competition-5Hjdnwy_2/"><b data-t="t311">Riviera Radio</b><span data-t="t312">« Four businesses recognised at Monaco’s 2026 Business Creation Competition »</span><em data-t="t313">Décembre 2026 · Lire →</em></a>
+<a class="net" href="https://allaboutshipping.co.uk/2026/12/03/victor-vernin-and-mattieu-mollers-monachub-wins-monacos-e40000-entrepreneurship-prize/"><b data-t="t314">NEWS.MC</b><span data-t="t315">« Victor Vernin and Mattieu Möller’s MonacHUB wins Monaco’s €40,000 entrepreneurship prize »</span><em data-t="t316">2 décembre 2026 · Lire →</em></a>
+</div>
+</div>
+</div>
+</div></div>
+<div class="wrap" style="padding-bottom:clamp(56px,8vw,96px)"><div class="cta ctarow">
+<div><h2 data-t="t317" style="font-size:clamp(24px,3vw,36px)">Institution, association, média ou partenaire ?</h2><p class="lead" data-t="t318">Construisons ensemble.</p></div>
+<a class="btn white" data-t="t319" href="#contact">Nous écrire</a>
+</div></div>
+</section>
+<!-- CONTACT -->
+<style>
+.mail{font-size:19px;font-weight:600;margin-top:auto;padding-top:12px;overflow-wrap:anywhere}
+.net{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink)}.net:hover{text-decoration:none;border-color:var(--marine-700)}
+.net b{font-size:20px}.net span{color:var(--soft)}.net em{font-style:normal;font-weight:600;color:var(--action);padding-top:8px}
+</style>
+<section class="view" id="v-contact">
+<div class="marine phead"><div class="wrap">
+<h1 data-t="t320">Parlez-nous.</h1>
+<p class="lead" data-t="t321">Un établissement à référencer, une question, une idée ? Envoyez-nous un message.</p>
+</div></div>
+<div class="band"><div class="wrap stack" style="gap:36px">
+<div class="grid">
+<div class="card tint"><h3 data-t="t322">Professionnels et partenaires</h3><p class="soft" data-t="t323">Référencer un établissement, proposer un partenariat, une question de presse.</p><a class="mail" data-t="t324" href="mailto:info@monachub.mc">info@monachub.mc</a></div>
+<div class="card tint"><h3 data-t="t325">Assistance</h3><p class="soft" data-t="t326">Une réservation, votre compte, vos données.</p><a class="mail" data-t="t327" href="mailto:contact@monachub.mc">contact@monachub.mc</a></div>
+</div>
+</div></div>
+<div class="band marine" id="idee"><div class="wrap duo" style="align-items:flex-start">
+<div class="stack">
+<h2 data-t="t328">Une idée, une amélioration, une demande ?</h2>
+<p class="lead" data-t="t329">MonacHub se construit avec vous. Dites-nous ce qui vous manque ou ce que vous aimeriez voir dans l’application.</p>
+</div>
+<form id="ideaform" novalidate="" style="color:#16234A">
+<div class="fields">
+<label for="i-type"><span data-t="t330">Votre message concerne</span><select id="i-type" name="sujet"><option data-t="t331">Une idée</option><option data-t="t332">Une amélioration</option><option data-t="t333">Une demande</option><option data-t="t334">Autre</option></select></label>
+<label for="i-nom"><span data-t="t335">Votre nom</span><input autocomplete="name" id="i-nom" name="nom" type="text"/></label>
+</div>
+<label for="i-mail"><span data-t="t336">E-mail</span><input autocomplete="email" id="i-mail" name="email" type="email"/></label>
+<label for="i-msg"><span data-t="t337">Votre message</span><textarea id="i-msg" name="message" rows="4"></textarea></label>
+<div><button class="btn" data-t="t338" type="submit">Envoyer mon idée</button></div>
+<p class="note" data-t="t339" id="ideanote" role="status">Ceci est une maquette : rien n’a été envoyé. Sur le site en ligne, ce formulaire écrira à contact@monachub.mc.</p>
+</form>
+</div></div>
+<div class="band ground"><div class="wrap stack" style="gap:32px">
+<div class="stack" style="gap:12px"><h2 data-t="t340">Suivez le lancement.</h2><p class="lead" data-t="t341">Tous nos réseaux, au même endroit.</p></div>
+<div class="grid g3">
+<a class="net" href="https://www.youtube.com/channel/UCAmHWOkwEN3uhX76KvoHvuA"><b data-t="t342">YouTube</b><span data-t="t343">MonacHub</span><em data-t="t344">S’abonner →</em></a>
+<a class="net" href="https://www.instagram.com/monachub"><b data-t="t345">Instagram</b><span data-t="t346">@monachub</span><em data-t="t347">Suivre →</em></a>
+<a class="net" href="https://www.linkedin.com/company/monachub"><b data-t="t348">LinkedIn</b><span data-t="t349">MonacHub</span><em data-t="t350">Suivre →</em></a>
+</div>
+</div></div>
+</section>
+<style>
+.foot{background:var(--marine-900);color:var(--mist);font-size:15px;line-height:1.5}
+.foot .wrap{padding-block:56px 26px;display:flex;flex-direction:column;gap:36px}
+.fcols{display:grid;gap:36px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.fcols>div{display:flex;flex-direction:column;gap:6px;min-width:0}.fcols h4{margin:0 0 6px;color:#fff;font-size:15px;font-weight:600}
+.foot a{color:var(--mist);padding:5px 0}.foot a.w{color:#fff;font-weight:600;overflow-wrap:anywhere}
+.fbrand{display:flex;align-items:center;gap:12px;color:#fff;font-size:20px;font-weight:600}.fbrand svg{height:22px;width:50px;fill:currentColor}
+.legal{border-top:1px solid rgba(207,217,245,.25);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+</style>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fcols">
+<div><div class="fbrand" data-t="t351"><svg aria-hidden="true" viewbox="0 0 220 97"><polygon points="74.9 76.52 113.59 37.83 113.59 5.73 74.9 44.42 36.22 5.73 36.22 37.83 58.85 60.47 74.9 76.52"></polygon><path d="M0,96.31c7.46-2.53,15.04-4.82,22.7-6.88V0H0v96.31Z"></path><path d="M149.81,0h-22.7v76.61c7.62.13,15.19.48,22.7,1.06V0Z"></path><path d="M197.3,0v32.86h-33.98v22.7h33.98v28.9c7.66,1.6,15.22,3.44,22.7,5.5V0h-22.7Z"></path></svg>MonacHub</div><p data-t="t352" style="margin-top:8px">Tout Monaco se réserve ici.<br/>Réservez en quelques secondes. Gagnez du temps.</p><div class="row" style="gap:4px 18px;margin-top:4px"><a class="w" data-t="t353" href="https://www.instagram.com/monachub">Instagram</a><a class="w" data-t="t354" href="https://www.linkedin.com/company/monachub">LinkedIn</a><a class="w" data-t="t355" href="https://www.youtube.com/channel/UCAmHWOkwEN3uhX76KvoHvuA">YouTube</a></div></div>
+<div><h4 data-t="t356">Découvrir</h4><a data-t="t357" href="#accueil">Je réserve</a><a data-t="t358" href="#etablissement">J’ai un établissement</a><a data-t="t359" href="#partenaires">Partenaires</a><a data-t="t360" href="#monaco">Notre histoire et l’équipe</a><a data-t="t361" href="#contact">Contact et réseaux</a></div>
+<div><h4 data-t="t362">Aide et légal</h4><a data-t="t363" href="https://monachub.mc/fr/support/">Assistance</a><a data-t="t364" href="https://monachub.mc/fr/delete-account/">Supprimer votre compte</a><a data-t="t365" href="https://monachub.mc/fr/privacy/">Politique de confidentialité</a><a data-t="t366" href="https://monachub.mc/fr/terms/">Conditions d’utilisation</a><a data-t="t367" href="https://monachub.mc/fr/legal/">Mentions légales</a></div>
+<div><h4 data-t="t368">Nous écrire</h4><span data-t="t369">Professionnels et partenaires</span><a class="w" data-t="t370" href="mailto:info@monachub.mc">info@monachub.mc</a><span data-t="t371" style="margin-top:8px">Assistance</span><a class="w" data-t="t372" href="mailto:contact@monachub.mc">contact@monachub.mc</a></div>
+</div>
+<div class="legal"><span data-t="t373">© 2026 MonacHub. Tous droits réservés.</span><span data-t="t374">Données hébergées à Monaco</span></div>
+</div></footer>
+<script>
+var I18N={"en": {"t2": "I’m booking", "t3": "I run a venue", "t4": "Partners", "t5": "Our story", "t6": "Contact", "t7": "I’m booking", "t8": "I run a venue", "t9": "All of Monaco, bookable here.", "t10": "In under 60 seconds, you book a table, a treatment, a fitness class or a home service in a single app and all of it free of charge.", "t11": "Launching in the first quarter of 2027", "t12": "Coming soon on", "t14": "Coming soon on", "t16": "Watch MonacHub on video", "t17": "One booking, from start to finish.", "t18": "Scroll down. The app moves forward with you.", "t21": "Open MonacHub", "t22": "Suggestions picked for you, every category of bookable service, the map, your personal calendar and your network. It all starts on the first screen.", "t23": "Choose a service", "t24": "Dining, wellness, sport, home services. Every category is on a single screen: you tap the one you want.", "t25": "Choose the venue", "t26": "Photos, description, opening hours, reviews. It’s all on the venue page, with the tab to book.", "t27": "Pick the date and confirm", "t28": "The day, the time, the number of guests, a note for the staff. You confirm.", "t29": "It’s confirmed", "t30": "Your confirmation appears. One tap to add it to your calendar or share it.", "t31": "Find it in your calendar", "t32": "Thursday 5 January, 11:30 am, Restaurant de Monaco. Your booking carries the MH logo, right next to your personal appointments.", "t33": "If it can be booked, it’s in MonacHub.", "t34": "One app for all your bookings in the Principality.", "t35": "Dining", "t36": "Restaurants, bars and rooftops, beach clubs, brunches.", "t37": "Wellness", "t38": "Hairdressers and barbers, beauty and nails, massages and spas.", "t39": "Sport", "t40": "Gyms, group classes, personal trainers.", "t41": "Leisure and culture", "t42": "Museums, shows, activities.", "t43": "Events", "t44": "Parties, concerts, the Principality’s big occasions.", "t45": "Home services", "t46": "Plumbers, electricians, private tutors and everyone who comes to your home.", "t47": "Even in Monaco, time can’t be bought.", "t48": "So MonacHub saves you some, in four ways.", "t49": "A private concierge", "t50": "Say what you feel like. The AI assistant makes suggestions, and even matches the practitioner’s availability with your own calendar to find you the perfect slot.", "t51": "Booking as a group", "t52": "You invite friends and family straight from the booking. Each one accepts in a tap, and the group chat opens.", "t53": "Splitting the bill", "t54": "You choose how to split: in equal shares, by amount or by what each person ordered. Every guest sees their share.", "t55": "The places your friends love", "t56": "On the map, each venue’s rating and your network’s recommendations.", "t57": "Your data stays in Monaco.", "t58": "All MonacHub data is hosted and stored in the Principality.", "t59": "Hosted in Monaco", "t60": "Servers and storage in the Principality.", "t61": "Zero advertising", "t62": "Your data is neither sold nor used to target you.", "t63": "No tracking", "t64": "Nothing follows you across other apps or websites.", "t65": "You stay in control", "t66": "You can delete your account from the app at any time.", "t67": "Our partners", "t68": "Venues joining MonacHub will be shown here.", "t69": "See the Partners page →", "t70": "Partner logo", "t71": "Partner logo", "t72": "Partner logo", "t73": "Partner logo", "t74": "Partner logo", "t75": "Partner logo", "t76": "Good to know", "t77": "Another question? Write to us: <a href=\"mailto:contact@monachub.mc\"><b>contact@monachub.mc<\/b><\/a>", "t78": "When does the app launch?", "t79": "In the first quarter of 2027, on the App Store and Google Play. Follow MonacHub on social media to be the first to know.", "t80": "How much does it cost?", "t81": "Nothing for users. Venues pay a fixed subscription, with no commission.", "t82": "Do I need an account to browse venues?", "t83": "No. You browse venues freely. The account is for booking and messaging.", "t84": "What are no-show fees?", "t85": "Some venues ask for a card when you book. Nothing is charged unless you fail to show up without cancelling within the free period.", "t86": "Where is my data?", "t87": "In Monaco. It is neither sold nor used for advertising.", "t88": "I run a venue. How do I join MonacHub?", "t89": "Write to us now at info@monachub.mc. At launch, everything is set up in MonacHub Pro.", "t90": "See you in the first quarter of 2027.", "t91": "MonacHub and MonacHub Pro are coming to iPhone and Android. Just a little more patience.", "t92": "Follow the launch", "t93": "I run a venue", "t94": "I’m booking", "t95": "I run a venue", "t96": "More visibility.<br/>Marketing support.<br/>Fewer <span class=\"nb\">no-shows<\/span>.<br/>Zero commission.", "t97": "MonacHub Pro lists your venue on the only platform designed for Monaco’s residents and commuters. And we change nothing about the way you work.", "t98": "List my venue", "t100": "Yearly", "t101": "Monthly", "t103": "excl. VAT per year", "t104": "That’s €50 a month, saving €300 a year", "t106": "excl. VAT per month", "t107": "That’s €900 over twelve months", "t108": "Zero commission on your bookings", "t109": "A fixed price, whatever your volume", "t110": "Free for your customers", "t111": "What MonacHub brings you. And what it doesn’t change.", "t112": "You keep your tools and your habits. We add bookings, visibility and peace of mind.", "t113": "Thanks to our Pro app", "t114": "It connects to your booking system, so you have no second calendar to keep. Every request arrives with the customer’s name, the time, the number of guests and their note for the staff.", "t115": "Nothing changes on your side", "t116": "MonacHub connects to your tools through their APIs. You keep your software, your team keeps its habits.", "t117": "Extra visibility", "t118": "Your venue appears in front of the residents, commuters and visitors looking for somewhere to book in Monaco.", "t119": "Your news in the spotlight", "t120": "An event, a new menu, a new décor? You tell us, we highlight it in the app.", "t121": "Marketing support", "t122": "We share your news on our social channels and in our campaigns. You stay focused on service.", "t123": "Protected against no-shows", "t124": "Card guarantee at booking, reminders to the customer, absence reported in one tap. Fees apply only if the customer doesn’t show up.", "t125": "A day with MonacHub Pro.", "t126": "Scroll down. Here’s what you see, from morning to evening.", "t129": "In the morning, your day at a glance", "t130": "Today’s bookings, attendance to confirm, latest reviews. The essentials fit on one screen.", "t131": "Every booking arrives complete", "t132": "The customer, the time, the number of guests, their note for the staff and the prepayment. Nothing to type in again.", "t133": "A customer doesn’t turn up? One tap is enough", "t134": "You report the absence. The card guarantee does the rest, according to the policy you set.", "t135": "Your menu up to date in two minutes", "t136": "A dish, a price, a photo. You edit your menu or your services from your phone.", "t137": "In the evening, your figures are already there", "t138": "Bookings, covers, attendance rate. You follow your business week after week.", "t139": "Flexible, modular, and here to last.", "t140": "Every venue is different. MonacHub adapts to yours and will keep bringing solutions that simplify your days and your trade.", "t141": "Flexible", "t142": "You switch on what’s useful to you, when you want it.", "t143": "Modular", "t144": "Restaurant, beauty salon, club or tradesperson: the settings follow your business.", "t145": "For the long term", "t146": "New solutions arrive season after season, built for you and with you.", "t147": "Join MonacHub in three steps", "t148": "Write to us", "t149": "Starting today, to be visible on launch day.", "t150": "Install MonacHub Pro", "t151": "Create your account and your venue in the app.", "t152": "Open your slots", "t153": "Services, opening hours, team. Bookings arrive in your calendar.", "t154": "Let’s talk about your venue.", "t155": "Leave us your details. One of the two of us will call you back to prepare your arrival on MonacHub.", "t157": "Co-founder", "t160": "Co-founder", "t162": "Or directly: <a href=\"mailto:info@monachub.mc\"><b>info@monachub.mc<\/b><\/a>", "t163": "Venue name", "t164": "Type of venue", "t165": "Dining", "t166": "Wellness", "t167": "Sport", "t168": "Leisure and culture", "t169": "Events", "t170": "Home services", "t171": "Other", "t172": "Your name", "t173": "Phone", "t174": "Email", "t175": "Your message (optional)", "t176": "Send my request", "t177": "This is a mock-up: nothing was sent. On the live site, this form will write to info@monachub.mc.", "t178": "Your details are used only to get back to you. <a href=\"https://monachub.mc/fr/privacy/\">Privacy policy<\/a>", "t179": "Our partners", "t180": "The venues that have chosen MonacHub.", "t181": "All", "t182": "Dining", "t183": "Wellness", "t184": "Sport", "t185": "Leisure", "t186": "Home services", "t187": "Partner logo", "t188": "Dining", "t189": "Partner name", "t190": "Partner address, 98000 Monaco", "t191": "See on the map →", "t192": "Partner logo", "t193": "Dining", "t194": "Partner name", "t195": "Partner address, 98000 Monaco", "t196": "See on the map →", "t197": "Partner logo", "t198": "Wellness", "t199": "Partner name", "t200": "Partner address, 98000 Monaco", "t201": "See on the map →", "t202": "Partner logo", "t203": "Wellness", "t204": "Partner name", "t205": "Partner address, 98000 Monaco", "t206": "See on the map →", "t207": "Partner logo", "t208": "Sport", "t209": "Partner name", "t210": "Partner address, 98000 Monaco", "t211": "See on the map →", "t212": "Partner logo", "t213": "Leisure", "t214": "Partner name", "t215": "Partner address, 98000 Monaco", "t216": "See on the map →", "t217": "Partner logo", "t218": "Home services", "t219": "Partner name", "t220": "Partner address, 98000 Monaco", "t221": "See on the map →", "t222": "Your venue belongs here.", "t223": "€75 excl. VAT per month, or €600 excl. VAT per year. Zero commission.", "t224": "Join MonacHub →", "t225": "Demonstration slots. Each card will be filled in with the partner’s logo, name, type and address.", "t226": "An idea born in Monaco, designed for Monaco.", "t227": "MonacHub aims to bring together on one platform all the Principality’s businesses and services. To simplify daily life for those who live there, work there or visit, save them time and help them discover everything Monaco has to offer.", "t228": "active establishments in the Principality, all sectors combined", "t229": "residents and commuters in the Principality every day", "t230": "visitor overnight stays a year", "t231": "Source: IMSEE. Establishments as at 31 December 2025; residents, commuters and overnight stays: Monaco en Chiffres 2026.", "t232": "What MonacHub brings to the Principality", "t233": "More visible businesses", "t234": "From the longest-established to the newest, every Monaco venue presents itself to residents, commuters and visitors.", "t235": "Going digital, within everyone’s reach", "t236": "Online booking, calendar, payment: a business goes digital without building anything, for a fixed subscription and no commission.", "t237": "Data that stays in the Principality", "t238": "All MonacHub data is hosted and stored in Monaco.", "t239": "A welcome to match", "t240": "A visitor here for two days books a table, a treatment and a workout from a single app.", "t241": "Fewer wasted slots", "t242": "In restaurants, about one booking in ten is a no-show. A card guarantee cuts those absences by three: occupied tables and less waste.", "t243": "A local economy that keeps moving", "t244": "Accommodation and food service generated €1.1 billion in revenue in 2024, a record. Every slot filled means more business for the Principality’s venues.", "t245": "Sources: IMSEE, Focus Hébergement et restauration 2024; Lightspeed and IntoTheMinds for no-shows.", "t246": "The team", "t247": "Two founders who grew up here, and two partners building MonacHub with them.", "t249": "Co-founder · CEO", "t250": "Finance and tech", "t252": "Co-founder", "t253": "Marketing and business development", "t256": "Head of Digital Unicorn, which develops the app", "t259": "Head of Shake Your Bizz, marketing agency", "t260": "The journey", "t261": "Awards", "t262": "Press", "t263": "From two friends to an app.", "t264": "The beginnings", "t265": "The idea", "t266": "The company", "t267": "The team", "t268": "The prize", "t269": "MonacoTech", "t270": "The launch", "t271": "Monaco", "t272": "Where it all begins.", "t273": "Two sons of Monaco", "t274": "Victor and Mattieu grow up in Monaco. Friends since secondary school, they know the Principality by heart: its addresses, its habits and what it lacks.", "t275": "An idea born of frustration", "t276": "Ten minutes on the phone to book a simple appointment, with no luck. Victor calls Mattieu: he has an idea. Mattieu, in the middle of lunch with his father, can’t believe it: they were just talking about it. The very next day, they get to work.", "t277": "From project to company", "t278": "The project is shown to family and friends, then to investors. The feedback confirms the idea. MonacHub becomes a Monaco company with a clear ambition: to bring together everything that can be booked in the Principality.", "t280": "Co-founder", "t282": "Co-founder", "t287": "Two encounters that matter", "t288": "Along the way, MonacHub meets many companies and many people. Two encounters stand out for Victor and Mattieu. Lucas Kacem runs Digital Unicorn and takes charge of development. Kaïss Sedraoui runs Shake Your Bizz and looks after marketing.<br/>The conversations run long, the vision is the same. Victor and Mattieu invite them to join the team. They say yes.", "t289": "Business Creation Competition", "t290": "On 1 December 2026, nine finalists present their projects on stage at the Espace Léo Ferré. The jury chooses MonacHub: first prize in the 31st Business Creation Competition of the Junior Chamber of Commerce of Monaco.<br/>The Prix du Gouvernement Princier is presented to us by Mr Frédéric Cottalorda, Minister of Finance and Economy.", "t291": "MonacoTech", "t294": "(Well, we hope so…)", "t295": "Heading for MonacoTech", "t296": "MonacHub has applied to the MonacoTech incubator and is going through the first selection stages. We are still waiting for the answer.", "t297": "See you in the first quarter of 2027", "t298": "MonacHub and MonacHub Pro arrive on the App Store and Google Play. The beginning of the story.", "t301": "Prix du Gouvernement Princier 2026", "t302": "First prize in the Business Creation Competition · 1 December 2026", "t303": "First prize in the 31st Business Creation Competition of the Junior Chamber of Commerce of Monaco. It was presented at the Espace Léo Ferré by Mr Frédéric Cottalorda, Minister of Finance and Economy.", "t304": "MonacoTech", "t305": "Application in progress", "t306": "MonacHub has applied to the Principality’s incubator and is going through the selection stages. The result will be announced here.", "t307": "They’re talking about MonacHub.", "t308": "Sophianet", "t309": "« Le concours de création d’entreprise JCEM sacre MonacHub »", "t310": "5 December 2026 · Read →", "t311": "Riviera Radio", "t312": "« Four businesses recognised at Monaco’s 2026 Business Creation Competition »", "t313": "December 2026 · Read →", "t314": "NEWS.MC", "t315": "« Victor Vernin and Mattieu Möller’s MonacHUB wins Monaco’s €40,000 entrepreneurship prize »", "t316": "2 December 2026 · Read →", "t317": "Institution, association, media or partner?", "t318": "Let’s build together.", "t319": "Write to us", "t320": "Talk to us.", "t321": "A venue to list, a question, an idea? Send us a message.", "t322": "Venues and partners", "t323": "Listing a venue, proposing a partnership, a press enquiry.", "t325": "Support", "t326": "A booking, your account, your data.", "t328": "An idea, an improvement, a request?", "t329": "MonacHub is built with you. Tell us what’s missing or what you’d like to see in the app.", "t330": "Your message is about", "t331": "An idea", "t332": "An improvement", "t333": "A request", "t334": "Other", "t335": "Your name", "t336": "Email", "t337": "Your message", "t338": "Send my idea", "t339": "This is a mock-up: nothing was sent. On the live site, this form will write to contact@monachub.mc.", "t340": "Follow the launch.", "t341": "All our channels, in one place.", "t344": "Subscribe →", "t346": "@monachub", "t347": "Follow →", "t350": "Follow →", "t352": "All of Monaco, bookable here.<br/>Book in seconds. Save time.", "t356": "Discover", "t357": "I’m booking", "t358": "I run a venue", "t359": "Partners", "t360": "Our story and the team", "t361": "Contact and social media", "t362": "Help and legal", "t363": "Support", "t364": "Delete your account", "t365": "Privacy policy", "t366": "Terms of use", "t367": "Legal notice", "t368": "Write to us", "t369": "Venues and partners", "t371": "Support", "t373": "© 2026 MonacHub. All rights reserved.", "t374": "Data hosted in Monaco", "t375": "MonacHub, back to the home page", "t376": "Main navigation", "t377": "Site language", "t378": "Open the menu", "t379": "You are", "t380": "List of restaurants, with Restaurant de Monaco at the top", "t381": "App home screen: suggestions, categories and search", "t382": "Screen: your booking is confirmed", "t383": "App home screen: suggestions, categories and search", "t384": "Explore by category screen: restaurants, beauty, sports, groceries, electrician, shopping", "t385": "Restaurant de Monaco venue page with the booking tab", "t386": "Confirm booking screen: Thursday 5 January, 11:30 am, two guests", "t387": "Screen: your booking is confirmed", "t388": "Calendar: the MonacHub booking on Thursday 5 January and two personal appointments", "t389": "Previous step", "t390": "Next step", "t391": "Conversation with the AI assistant", "t392": "Invitation to a shared booking in a conversation", "t393": "How to split screen, with three ways to share and each guest’s part", "t394": "Map of venues, with the places your friends love", "t395": "You are", "t396": "Billing period", "t397": "MonacHub Pro: today’s overview with bookings and attendance to confirm", "t398": "MonacHub Pro: details of a booking at Restaurant de Monaco", "t399": "MonacHub Pro: confirming a no-show", "t400": "MonacHub Pro: managing the menu", "t401": "MonacHub Pro: booking statistics over seven days", "t402": "Previous step", "t403": "Next step", "t404": "Portrait of Victor Vernin", "t405": "Portrait of Mattieu Möller", "t406": "Filter by type of venue", "t407": "Portrait of Victor Vernin", "t408": "Portrait of Mattieu Möller", "t409": "Portrait of Lucas Kacem", "t410": "Portrait of Kaïss Sedraoui", "t411": "About MonacHub", "t412": "The steps of our story", "t413": "Enlarge the comic strip", "t414": "Eight-panel comic strip: Victor waits ten minutes on the phone, calls Mattieu and tells him he has an idea; they write up the project, approve the MH file, then incorporate the company.", "t415": "Portrait of Victor Vernin", "t416": "Portrait of Mattieu Möller", "t417": "Portrait of Lucas Kacem", "t418": "Portrait of Kaïss Sedraoui", "t419": "Presentation of the Prix du Gouvernement Princier on stage at the Espace Léo Ferré", "t420": "App home screen: suggestions, categories and search", "t421": "Previous step", "t422": "Next step", "t423": "Presentation of first prize in the Business Creation Competition of the Junior Chamber of Commerce of Monaco, with the trophy and the cheque"}, "it": {"t2": "Prenoto", "t3": "Ho un’attività", "t4": "Partner", "t5": "La nostra storia", "t6": "Contatti", "t7": "Prenoto", "t8": "Ho un’attività", "t9": "Tutta Monaco si prenota qui.", "t10": "In meno di 60 secondi prenoti un tavolo, un trattamento, un corso sportivo o un servizio a domicilio in un’unica app e tutto gratuitamente.", "t11": "In uscita nel primo trimestre 2027", "t12": "Presto su", "t14": "Presto su", "t16": "Guarda MonacHub in video", "t17": "Una prenotazione, dall’inizio alla fine.", "t18": "Scorri la pagina. L’app avanza con te.", "t21": "Apri MonacHub", "t22": "Suggerimenti per te, tutte le categorie di servizi prenotabili, la mappa, la tua agenda personalizzata e la tua rete. Tutto parte dalla prima schermata.", "t23": "Scegli un servizio", "t24": "Ristorazione, benessere, sport, servizi a domicilio. Tutte le categorie sono in un’unica schermata: tocchi quella che ti interessa.", "t25": "Scegli il locale", "t26": "Foto, descrizione, orari, recensioni. È tutto nella scheda, con la sezione per prenotare.", "t27": "Scegli la data e conferma", "t28": "Il giorno, l’ora, il numero di persone, una nota per il personale. Confermi.", "t29": "È confermata", "t30": "Compare la conferma. Un gesto per aggiungerla al calendario o condividerla.", "t31": "Ritrovala nella tua agenda", "t32": "Giovedì 5 gennaio, ore 11:30, Restaurant de Monaco. La tua prenotazione porta il logo MH, accanto ai tuoi appuntamenti personali.", "t33": "Se si prenota, è su MonacHub.", "t34": "Un’unica app per tutte le tue prenotazioni nel Principato.", "t35": "La ristorazione", "t36": "Ristoranti, bar e rooftop, spiagge, brunch.", "t37": "Il benessere", "t38": "Parrucchieri e barbieri, estetica e unghie, massaggi e spa.", "t39": "Lo sport", "t40": "Palestre, corsi collettivi, personal trainer.", "t41": "Il tempo libero e la cultura", "t42": "Musei, spettacoli, attività.", "t43": "Gli eventi", "t44": "Serate, concerti, i grandi appuntamenti del Principato.", "t45": "I servizi a domicilio", "t46": "Idraulico, elettricista, insegnante privato e tutti quelli che vengono a casa tua.", "t47": "Anche a Monaco, il tempo non si compra.", "t48": "Allora MonacHub te ne fa guadagnare, in quattro modi.", "t49": "Un concierge privato", "t50": "Di’ che cosa ti va. L’assistente IA propone e arriva a incrociare le disponibilità del professionista con quelle della tua agenda per trovarti l’orario perfetto.", "t51": "Prenotare in gruppo", "t52": "Inviti amici e familiari dalla prenotazione. Ognuno accetta con un gesto e si apre la chat di gruppo.", "t53": "La divisione del conto", "t54": "Scegli come dividere: in parti uguali, per importo o in base a ciò che ognuno ha ordinato. Ogni invitato vede la sua parte.", "t55": "Gli indirizzi dei tuoi amici", "t56": "Sulla mappa, il voto di ogni locale e i consigli della tua rete.", "t57": "I tuoi dati restano a Monaco.", "t58": "Tutti i dati di MonacHub sono ospitati e conservati nel Principato.", "t59": "Ospitati a Monaco", "t60": "Server e archiviazione nel Principato.", "t61": "Zero pubblicità", "t62": "I tuoi dati non vengono né rivenduti né usati per profilarti.", "t63": "Nessun tracciamento", "t64": "Niente ti segue su altre app o siti.", "t65": "Resti tu al comando", "t66": "Puoi eliminare il tuo account dall’app, in qualsiasi momento.", "t67": "I nostri partner", "t68": "Le attività che entrano in MonacHub compariranno qui.", "t69": "Vedi la pagina Partner →", "t70": "Logo del partner", "t71": "Logo del partner", "t72": "Logo del partner", "t73": "Logo del partner", "t74": "Logo del partner", "t75": "Logo del partner", "t76": "Buono a sapersi", "t77": "Un’altra domanda? Scrivici: <a href=\"mailto:contact@monachub.mc\"><b>contact@monachub.mc<\/b><\/a>", "t78": "Quando esce l’app?", "t79": "Nel primo trimestre 2027, su App Store e Google Play. Segui MonacHub sui social per essere avvisato.", "t80": "Quanto costa?", "t81": "Niente per gli utenti. Le attività pagano un abbonamento fisso, senza commissioni.", "t82": "Serve un account per scoprire i locali?", "t83": "No. Esplori i locali liberamente. L’account serve per prenotare e comunicare.", "t84": "Che cosa sono le spese di mancata presentazione?", "t85": "Alcune attività chiedono una carta al momento della prenotazione. Non viene addebitato nulla, salvo assenza senza cancellazione entro il termine gratuito.", "t86": "Dove sono i miei dati?", "t87": "A Monaco. Non vengono né rivenduti né usati per la pubblicità.", "t88": "Ho un’attività. Come entro in MonacHub?", "t89": "Scrivici fin da ora a info@monachub.mc. Al lancio, tutto si configura in MonacHub Pro.", "t90": "Appuntamento al primo trimestre 2027.", "t91": "MonacHub e MonacHub Pro arrivano su iPhone e Android. Ancora un po’ di pazienza.", "t92": "Segui il lancio", "t93": "Ho un’attività", "t94": "Prenoto", "t95": "Ho un’attività", "t96": "Più visibilità.<br/>Un supporto di marketing.<br/>Meno <span class=\"nb\">no-show<\/span>.<br/>Zero commissioni.", "t97": "MonacHub Pro inserisce la tua attività nell’unica piattaforma pensata per i residenti e i pendolari di Monaco. E non cambiamo nulla nel tuo modo di lavorare.", "t98": "Inserire la mia attività", "t100": "Annuale", "t101": "Mensile", "t103": "IVA esclusa all’anno", "t104": "Cioè 50 € al mese, 300 € di risparmio all’anno", "t106": "IVA esclusa al mese", "t107": "Cioè 900 € in dodici mesi", "t108": "Zero commissioni sulle tue prenotazioni", "t109": "Un prezzo fisso, qualunque sia il tuo volume", "t110": "Gratuito per i tuoi clienti", "t111": "Che cosa ti porta MonacHub. E che cosa non cambia.", "t112": "Tieni i tuoi strumenti e le tue abitudini. Noi aggiungiamo prenotazioni, visibilità e tranquillità.", "t113": "Grazie alla nostra app Pro", "t114": "Si collega al tuo sistema di prenotazione: non hai una seconda agenda da gestire. Ogni richiesta arriva con il nome del cliente, l’ora, il numero di persone e la sua nota per il personale.", "t115": "Da te non cambia nulla", "t116": "MonacHub si collega ai tuoi strumenti tramite le loro API. Tieni il tuo software, il tuo team tiene le sue abitudini.", "t117": "Più visibilità", "t118": "La tua attività compare davanti ai residenti, ai pendolari e ai visitatori che cercano dove prenotare a Monaco.", "t119": "Le tue novità in primo piano", "t120": "Un evento, un nuovo menù, un nuovo arredamento? Ce lo dici, noi lo mettiamo in evidenza nell’app.", "t121": "Un supporto di marketing", "t122": "Rilanciamo le tue novità sui nostri canali social e nelle nostre campagne. Tu resti concentrato sul servizio.", "t123": "Protetto dai no-show", "t124": "Carta a garanzia alla prenotazione, promemoria al cliente, assenza segnalata con un gesto. Le spese si applicano solo se il cliente non si presenta.", "t125": "Una giornata con MonacHub Pro.", "t126": "Scorri la pagina. Ecco che cosa vedi, dalla mattina alla sera.", "t129": "La mattina, la tua giornata a colpo d’occhio", "t130": "Prenotazioni del giorno, presenze da confermare, ultime recensioni. L’essenziale sta in una schermata.", "t131": "Ogni prenotazione arriva completa", "t132": "Il cliente, l’ora, il numero di persone, la sua nota per il personale e il pagamento anticipato. Niente da reinserire.", "t133": "Un cliente non si presenta? Basta un gesto", "t134": "Segnali l’assenza. La carta a garanzia fa il resto, secondo la politica che hai stabilito.", "t135": "Il tuo menù aggiornato in due minuti", "t136": "Un piatto, un prezzo, una foto. Modifichi il menù o i tuoi servizi dal telefono.", "t137": "La sera, i tuoi numeri sono già lì", "t138": "Prenotazioni, coperti, tasso di presenza. Segui la tua attività settimana dopo settimana.", "t139": "Flessibile, modulare e fatto per durare.", "t140": "Ogni attività è diversa. MonacHub si adatta alla tua e continuerà a portare soluzioni che semplificano le tue giornate e il tuo mestiere.", "t141": "Flessibile", "t142": "Attivi ciò che ti serve, quando vuoi.", "t143": "Modulare", "t144": "Ristorante, centro estetico, club o artigiano: le impostazioni seguono la tua attività.", "t145": "Nel lungo periodo", "t146": "Nuove soluzioni arrivano stagione dopo stagione, costruite per te e con te.", "t147": "Entrare in MonacHub in tre passaggi", "t148": "Scrivici", "t149": "Da oggi, per essere visibile il giorno del lancio.", "t150": "Installa MonacHub Pro", "t151": "Crea il tuo account e la tua attività nell’app.", "t152": "Apri le tue disponibilità", "t153": "Servizi, orari, team. Le prenotazioni arrivano nella tua agenda.", "t154": "Parliamo della tua attività.", "t155": "Lasciaci i tuoi recapiti. Uno di noi due ti richiama per preparare il tuo arrivo su MonacHub.", "t157": "Cofondatore", "t160": "Cofondatore", "t162": "Oppure direttamente: <a href=\"mailto:info@monachub.mc\"><b>info@monachub.mc<\/b><\/a>", "t163": "Nome dell’attività", "t164": "Tipo di attività", "t165": "Ristorazione", "t166": "Benessere", "t167": "Sport", "t168": "Tempo libero e cultura", "t169": "Eventi", "t170": "Servizi a domicilio", "t171": "Altro", "t172": "Il tuo nome", "t173": "Telefono", "t174": "E-mail", "t175": "Il tuo messaggio (facoltativo)", "t176": "Invia la mia richiesta", "t177": "Questo è un prototipo: non è stato inviato nulla. Sul sito online, questo modulo scriverà a info@monachub.mc.", "t178": "I tuoi recapiti servono solo per ricontattarti. <a href=\"https://monachub.mc/fr/privacy/\">Informativa sulla privacy<\/a>", "t179": "I nostri partner", "t180": "Le attività che hanno scelto MonacHub.", "t181": "Tutti", "t182": "La ristorazione", "t183": "Il benessere", "t184": "Lo sport", "t185": "Il tempo libero", "t186": "I servizi a domicilio", "t187": "Logo del partner", "t188": "La ristorazione", "t189": "Nome del partner", "t190": "Indirizzo del partner, 98000 Monaco", "t191": "Vedi sulla mappa →", "t192": "Logo del partner", "t193": "La ristorazione", "t194": "Nome del partner", "t195": "Indirizzo del partner, 98000 Monaco", "t196": "Vedi sulla mappa →", "t197": "Logo del partner", "t198": "Il benessere", "t199": "Nome del partner", "t200": "Indirizzo del partner, 98000 Monaco", "t201": "Vedi sulla mappa →", "t202": "Logo del partner", "t203": "Il benessere", "t204": "Nome del partner", "t205": "Indirizzo del partner, 98000 Monaco", "t206": "Vedi sulla mappa →", "t207": "Logo del partner", "t208": "Lo sport", "t209": "Nome del partner", "t210": "Indirizzo del partner, 98000 Monaco", "t211": "Vedi sulla mappa →", "t212": "Logo del partner", "t213": "Il tempo libero", "t214": "Nome del partner", "t215": "Indirizzo del partner, 98000 Monaco", "t216": "Vedi sulla mappa →", "t217": "Logo del partner", "t218": "I servizi a domicilio", "t219": "Nome del partner", "t220": "Indirizzo del partner, 98000 Monaco", "t221": "Vedi sulla mappa →", "t222": "La tua attività ha il suo posto qui.", "t223": "75 € IVA esclusa al mese, oppure 600 € IVA esclusa all’anno. Zero commissioni.", "t224": "Entra in MonacHub →", "t225": "Spazi dimostrativi. Ogni scheda sarà compilata con il logo, il nome, il tipo e l’indirizzo del partner.", "t226": "Un’idea nata a Monaco, pensata per Monaco.", "t227": "MonacHub ha l’ambizione di riunire su un’unica piattaforma tutte le attività e i servizi del Principato. Per semplificare la vita quotidiana di chi ci vive, ci lavora o lo visita, far guadagnare tempo e aiutare a scoprire tutto ciò che Monaco offre.", "t228": "esercizi in attività nel Principato, tutti i settori", "t229": "residenti e pendolari presenti ogni giorno nel Principato", "t230": "pernottamenti di visitatori all’anno", "t231": "Fonte: IMSEE. Esercizi al 31 dicembre 2025; residenti, pendolari e pernottamenti: Monaco en Chiffres 2026.", "t232": "Che cosa porta MonacHub al Principato", "t233": "Attività più visibili", "t234": "Dalla più affermata alla più recente, ogni attività monegasca si presenta ai residenti, ai pendolari e ai visitatori.", "t235": "Una digitalizzazione alla portata di tutti", "t236": "Prenotazione online, agenda, pagamento: un’attività passa al digitale senza sviluppare nulla, con un abbonamento fisso e senza commissioni.", "t237": "Dati che restano nel Principato", "t238": "Tutti i dati di MonacHub sono ospitati e conservati a Monaco.", "t239": "Un’accoglienza all’altezza", "t240": "Il visitatore che arriva per due giorni prenota il tavolo, il trattamento e l’allenamento da un’unica app.", "t241": "Meno disponibilità perse", "t242": "Nella ristorazione circa una prenotazione su dieci non viene onorata. La carta a garanzia divide queste assenze per tre: tavoli occupati e meno sprechi.", "t243": "Un’economia locale che gira", "t244": "Alloggio e ristorazione hanno realizzato 1,1 miliardi di euro di fatturato nel 2024, un record. Ogni disponibilità occupata significa più attività per gli esercizi del Principato.", "t245": "Fonti: IMSEE, Focus Hébergement et restauration 2024; Lightspeed e IntoTheMinds per le prenotazioni non onorate.", "t246": "Il team", "t247": "Due fondatori cresciuti qui e due partner che costruiscono MonacHub con loro.", "t249": "Cofondatore · CEO", "t250": "Finanza e tech", "t252": "Cofondatore", "t253": "Marketing e sviluppo commerciale", "t256": "Alla guida di Digital Unicorn, che sviluppa l’app", "t259": "Alla guida di Shake Your Bizz, agenzia di marketing", "t260": "Il percorso", "t261": "Riconoscimenti", "t262": "Stampa", "t263": "Da due amici a un’app.", "t264": "Gli inizi", "t265": "L’idea", "t266": "La società", "t267": "Il team", "t268": "Il premio", "t269": "MonacoTech", "t270": "Il lancio", "t271": "Monaco", "t272": "Dove tutto comincia.", "t273": "Due figli del Principato", "t274": "Victor e Mattieu crescono a Monaco. Amici dalle scuole medie, conoscono il Principato a memoria: i suoi indirizzi, le sue abitudini e ciò che gli manca.", "t275": "Un’idea nata da un fastidio", "t276": "Dieci minuti al telefono per prendere un semplice appuntamento, senza successo. Victor chiama Mattieu: ha un’idea. Mattieu, in pieno pranzo con suo padre, non ci crede: ne stavano proprio parlando. Dal giorno dopo si mettono al lavoro.", "t277": "Dal progetto alla società", "t278": "Il progetto viene mostrato a familiari e amici, poi a degli investitori. I riscontri confermano l’idea. MonacHub diventa una società monegasca con un’ambizione chiara: riunire tutto ciò che si prenota nel Principato.", "t280": "Cofondatore", "t282": "Cofondatore", "t287": "Due incontri che contano", "t288": "Lungo il percorso MonacHub incontra molte società e molte persone. Due incontri segnano Victor e Mattieu. Lucas Kacem dirige Digital Unicorn e prende in mano lo sviluppo. Kaïss Sedraoui dirige Shake Your Bizz e si occupa del marketing.<br/>Le discussioni durano, la visione è la stessa. Victor e Mattieu propongono loro di entrare nel team. Dicono di sì.", "t289": "Concorso di Creazione d’Impresa", "t290": "Il 1º dicembre 2026 nove finalisti presentano il loro progetto sul palco dell’Espace Léo Ferré. La giuria sceglie MonacHub: primo premio del 31º Concorso di Creazione d’Impresa della Jeune Chambre Économique di Monaco.<br/>Il Prix du Gouvernement Princier ci viene consegnato da Frédéric Cottalorda, Consigliere di Governo-Ministro delle Finanze e dell’Economia.", "t291": "MonacoTech", "t294": "(Beh, lo speriamo…)", "t295": "Rotta su MonacoTech", "t296": "MonacHub è candidata all’incubatore MonacoTech e sta superando le prime fasi di selezione. Aspettiamo ancora la risposta.", "t297": "Appuntamento al primo trimestre 2027", "t298": "MonacHub e MonacHub Pro arrivano su App Store e Google Play. L’inizio della storia.", "t301": "Prix du Gouvernement Princier 2026", "t302": "Primo premio del Concorso di Creazione d’Impresa · 1º dicembre 2026", "t303": "Primo premio del 31º Concorso di Creazione d’Impresa della Jeune Chambre Économique di Monaco. È stato consegnato all’Espace Léo Ferré da Frédéric Cottalorda, Consigliere di Governo-Ministro delle Finanze e dell’Economia.", "t304": "MonacoTech", "t305": "Candidatura in corso", "t306": "MonacHub è candidata all’incubatore del Principato e sta superando le fasi di selezione. Il risultato sarà annunciato qui.", "t307": "Parlano di MonacHub.", "t308": "Sophianet", "t309": "« Le concours de création d’entreprise JCEM sacre MonacHub »", "t310": "5 dicembre 2026 · Leggi →", "t311": "Riviera Radio", "t312": "« Four businesses recognised at Monaco’s 2026 Business Creation Competition »", "t313": "Dicembre 2026 · Leggi →", "t314": "NEWS.MC", "t315": "« Victor Vernin and Mattieu Möller’s MonacHUB wins Monaco’s €40,000 entrepreneurship prize »", "t316": "2 dicembre 2026 · Leggi →", "t317": "Istituzione, associazione, media o partner?", "t318": "Costruiamo insieme.", "t319": "Scrivici", "t320": "Parlaci.", "t321": "Un’attività da inserire, una domanda, un’idea? Mandaci un messaggio.", "t322": "Professionisti e partner", "t323": "Inserire un’attività, proporre una partnership, una richiesta stampa.", "t325": "Assistenza", "t326": "Una prenotazione, il tuo account, i tuoi dati.", "t328": "Un’idea, un miglioramento, una richiesta?", "t329": "MonacHub si costruisce con te. Dicci che cosa ti manca o che cosa vorresti vedere nell’app.", "t330": "Il tuo messaggio riguarda", "t331": "Un’idea", "t332": "Un miglioramento", "t333": "Una richiesta", "t334": "Altro", "t335": "Il tuo nome", "t336": "E-mail", "t337": "Il tuo messaggio", "t338": "Invia la mia idea", "t339": "Questo è un prototipo: non è stato inviato nulla. Sul sito online, questo modulo scriverà a contact@monachub.mc.", "t340": "Segui il lancio.", "t341": "Tutti i nostri canali, nello stesso posto.", "t344": "Iscriviti →", "t346": "@monachub", "t347": "Segui →", "t350": "Segui →", "t352": "Tutta Monaco si prenota qui.<br/>Prenota in pochi secondi. Guadagna tempo.", "t356": "Scopri", "t357": "Prenoto", "t358": "Ho un’attività", "t359": "Partner", "t360": "La nostra storia e il team", "t361": "Contatti e social", "t362": "Aiuto e note legali", "t363": "Assistenza", "t364": "Elimina il tuo account", "t365": "Informativa sulla privacy", "t366": "Condizioni d’uso", "t367": "Note legali", "t368": "Scrivici", "t369": "Professionisti e partner", "t371": "Assistenza", "t373": "© 2026 MonacHub. Tutti i diritti riservati.", "t374": "Dati ospitati a Monaco", "t375": "MonacHub, torna alla home", "t376": "Navigazione principale", "t377": "Lingua del sito", "t378": "Apri il menu", "t379": "Sei", "t380": "Elenco dei ristoranti, con il Restaurant de Monaco in cima", "t381": "Home dell’app: suggerimenti, categorie e ricerca", "t382": "Schermata: la tua prenotazione è confermata", "t383": "Home dell’app: suggerimenti, categorie e ricerca", "t384": "Schermata Esplora per categoria: ristoranti, bellezza, sport, alimentari, elettricista, shopping", "t385": "Scheda del Restaurant de Monaco con la sezione per prenotare", "t386": "Schermata di conferma della prenotazione: giovedì 5 gennaio, ore 11:30, due persone", "t387": "Schermata: la tua prenotazione è confermata", "t388": "Agenda: la prenotazione MonacHub di giovedì 5 gennaio e due appuntamenti personali", "t389": "Passaggio precedente", "t390": "Passaggio successivo", "t391": "Conversazione con l’assistente IA", "t392": "Invito a una prenotazione condivisa in una conversazione", "t393": "Schermata Come dividere, con tre modalità di divisione e la parte di ogni invitato", "t394": "Mappa dei locali, con i posti amati dai tuoi amici", "t395": "Sei", "t396": "Periodicità di pagamento", "t397": "MonacHub Pro: panoramica del giorno con le prenotazioni e le presenze da confermare", "t398": "MonacHub Pro: dettaglio di una prenotazione al Restaurant de Monaco", "t399": "MonacHub Pro: conferma di un no-show", "t400": "MonacHub Pro: gestione del menù", "t401": "MonacHub Pro: statistiche delle prenotazioni su sette giorni", "t402": "Passaggio precedente", "t403": "Passaggio successivo", "t404": "Ritratto di Victor Vernin", "t405": "Ritratto di Mattieu Möller", "t406": "Filtra per tipo di attività", "t407": "Ritratto di Victor Vernin", "t408": "Ritratto di Mattieu Möller", "t409": "Ritratto di Lucas Kacem", "t410": "Ritratto di Kaïss Sedraoui", "t411": "Informazioni su MonacHub", "t412": "Le tappe della nostra storia", "t413": "Ingrandisci il fumetto", "t414": "Fumetto in otto vignette: Victor aspetta dieci minuti al telefono, chiama Mattieu e gli annuncia un’idea; scrivono il progetto, approvano il dossier MH e poi costituiscono la società.", "t415": "Ritratto di Victor Vernin", "t416": "Ritratto di Mattieu Möller", "t417": "Ritratto di Lucas Kacem", "t418": "Ritratto di Kaïss Sedraoui", "t419": "Consegna del Prix du Gouvernement Princier sul palco dell’Espace Léo Ferré", "t420": "Home dell’app: suggerimenti, categorie e ricerca", "t421": "Passaggio precedente", "t422": "Passaggio successivo", "t423": "Consegna del primo premio del Concorso di Creazione d’Impresa della Jeune Chambre Économique di Monaco, con il trofeo e l’assegno"}};
+(function () {
+  var views = ['accueil', 'etablissement', 'partenaires', 'monaco', 'contact'];
+  var alias = { professionnels: 'etablissement', pro: 'etablissement' };
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function closeMenu() { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+  var trackers = [];
+  function show(name, keepScroll) {
+    var anchor = null;
+    if (name === 'rejoindre') { anchor = 'rejoindre'; name = 'etablissement'; }
+    if (alias[name]) name = alias[name];
+    if (views.indexOf(name) < 0) name = 'accueil';
+    views.forEach(function (v) { document.getElementById('v-' + v).classList.toggle('on', v === name); });
+    all('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    closeMenu();
+    if (anchor) { var el = document.getElementById(anchor); if (el) el.scrollIntoView(); }
+    else if (!keepScroll) window.scrollTo(0, 0);
+    trackers.forEach(function (t) { t(); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var name = a.getAttribute('href').slice(1);
+    e.preventDefault();
+    try { history.replaceState(null, '', '#' + name); } catch (err) {}
+    show(name);
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* Bascule annuel ou mensuel */
+  var bills = all('[data-bill]');
+  bills.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var val = b.getAttribute('data-bill');
+      bills.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      all('[data-plan]').forEach(function (el) { el.hidden = el.getAttribute('data-plan') !== val; });
+    });
+  });
+
+  /* Défilement : l'écran du téléphone avance avec la page (un par page) */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+  all('.scrolly').forEach(function (sc) {
+    var shots = all('.shot', sc), sts = all('.sc-step', sc), view = sc.closest('.view');
+    var phone = sc.querySelector('.sc-phone'), fill = sc.querySelector('.sc-fill'), cnt = sc.querySelector('.sc-count');
+    var cur = -1, ticking = false;
+    function setStep(i) {
+      if (i === cur) return; cur = i;
+      shots.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('past', k < i); });
+      sts.forEach(function (x, k) { x.classList.toggle('on', k === i); });
+      cnt.textContent = two(i + 1) + ' / ' + two(sts.length);
+      fill.style.transform = 'scaleX(' + ((i + 1) / sts.length) + ')';
+    }
+    function scrolls() { return document.documentElement.scrollHeight > window.innerHeight + 40; }
+    function focusLine() {
+      var vh = window.innerHeight;
+      if (window.innerWidth <= 760) { var r = phone.getBoundingClientRect(); return (Math.min(r.bottom, vh) + vh) / 2; }
+      return vh * 0.5;
+    }
+    function track() {
+      ticking = false;
+      if (!view.classList.contains('on') || !scrolls()) return;
+      var f = focusLine(), best = 0, dist = 1e9;
+      sts.forEach(function (x, k) { var r = x.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - f); if (d < dist) { dist = d; best = k; } });
+      setStep(best);
+    }
+    function req() { if (!ticking) { ticking = true; (window.requestAnimationFrame || setTimeout)(track); } }
+    function go(i) {
+      i = Math.max(0, Math.min(sts.length - 1, i));
+      if (!scrolls()) { setStep(i); return; }
+      var r = sts[i].getBoundingClientRect();
+      window.scrollTo({ top: window.pageYOffset + r.top + r.height / 2 - focusLine(), behavior: calm ? 'auto' : 'smooth' });
+    }
+    sc.querySelector('.sc-prev').addEventListener('click', function () { go(cur - 1); });
+    sc.querySelector('.sc-next').addEventListener('click', function () { go(cur + 1); });
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    trackers.push(req);
+    setStep(0);
+  });
+
+  /* Apparitions au défilement, avec décalages */
+  if ('IntersectionObserver' in window && !calm) {
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; seen.unobserve(el); el.classList.add('in');
+        setTimeout(function () { el.classList.remove('rv', 'in', 'fl', 'fr'); el.style.removeProperty('--d'); }, 1400);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    var sel = '.duo > *, h2, .lead, .card, .door, .tile, .slot, .venue, .join, .net, .cta, .faq > div, .tabs, .panel, .who, .prize > *, .vtile, .vault > .stack, .acc details';
+    all(sel).forEach(function (el) {
+      if (el.closest('.hero, .phead, .scrolly') || (el.parentElement && el.parentElement.closest('.rv'))) return;
+      var sib = Array.prototype.slice.call(el.parentElement.children).filter(function (c) { return c.matches(sel); });
+      el.style.setProperty('--d', Math.min(sib.indexOf(el), 5) * 80 + 'ms');
+      el.classList.add('rv');
+      if (el.parentElement.classList.contains('duo')) el.classList.add(sib.indexOf(el) === 0 ? 'fl' : 'fr');
+      seen.observe(el);
+    });
+  }
+
+  /* Chiffres qui se comptent */
+  function fr(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  if ('IntersectionObserver' in window && !calm) {
+    var figs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, n = +el.getAttribute('data-n'), pre = el.getAttribute('data-pre') || '', t0 = null; figs.unobserve(el);
+        function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200), v = n * (1 - Math.pow(1 - k, 3)); el.textContent = pre + fr(v); if (k < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    all('.fig[data-n]').forEach(function (el) { figs.observe(el); });
+  }
+
+  /* Filtre des partenaires */
+  var lang = 'fr';
+  var words = { fr: ['emplacement', 'emplacements'], en: ['slot', 'slots'], it: ['spazio', 'spazi'] };
+  var fbtns = all('.filters button'), venues = all('.venue'), count = document.getElementById('count');
+  function recount() {
+    var n = venues.filter(function (v) { return !v.hidden; }).length;
+    count.textContent = n + ' ' + words[lang][n > 1 ? 1 : 0];
+  }
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.getAttribute('data-cat');
+      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      venues.forEach(function (v) { v.hidden = !(cat === 'tous' || v.getAttribute('data-cat') === cat); });
+      recount();
+    });
+  });
+
+  /* Onglets de la page Monaco */
+  var tabs = all('[role="tab"]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  /* Notre histoire : frise cliquable */
+  var dots = all('#story .st-dot'), panels = all('#story .st-panel'), stfill = document.getElementById('stfill'), stcur = 0;
+  function story(i) {
+    stcur = Math.max(0, Math.min(dots.length - 1, i));
+    dots.forEach(function (d, k) { d.classList.toggle('on', k <= stcur); d.classList.toggle('cur', k === stcur); d.setAttribute('aria-pressed', k === stcur ? 'true' : 'false'); });
+    panels.forEach(function (p, k) { p.classList.toggle('on', k === stcur); });
+    stfill.style.setProperty('--p', (stcur / (dots.length - 1) * 100) + '%');
+  }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { story(k); }); });
+  document.getElementById('stprev').addEventListener('click', function () { story(stcur - 1); });
+  document.getElementById('stnext').addEventListener('click', function () { story(stcur + 1); });
+  story(0);
+
+  document.getElementById('proform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('pronote').classList.add('on');
+  });
+
+  document.getElementById('ideaform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('ideanote').classList.add('on');
+  });
+
+  /* BD : une image par langue, agrandie au clic */
+  trackers.push(function () {
+    all('[data-src-fr]').forEach(function (el) { var v = el.getAttribute('data-src-' + lang) || el.getAttribute('data-src-fr'); if (el.getAttribute('src') !== v) el.setAttribute('src', v); });
+  });
+  (function () {
+    var lb = document.createElement('div'), big = document.createElement('img'), from = null;
+    lb.id = 'lb'; lb.hidden = true; lb.tabIndex = -1; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    big.alt = ''; lb.appendChild(big); document.body.appendChild(lb);
+    function close() { if (lb.hidden) return; lb.hidden = true; if (from) from.focus(); }
+    all('.bdzoom').forEach(function (b) {
+      b.addEventListener('click', function () { var im = b.querySelector('img'); big.src = im.getAttribute('src'); lb.setAttribute('aria-label', b.getAttribute('aria-label')); from = b; lb.hidden = false; lb.scrollLeft = 0; lb.focus(); });
+    });
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+  /* Trois langues : le français est dans la page, l'anglais et l'italien dans I18N */
+  var FR = {}, FRA = {};
+  all('[data-t]').forEach(function (el) { FR[el.getAttribute('data-t')] = el.innerHTML; });
+  all('[data-ta]').forEach(function (el) {
+    el.getAttribute('data-ta').split(' ').forEach(function (p) { var a = p.split(':'); FRA[a[1]] = el.getAttribute(a[0]); });
+  });
+  function setLang(l) {
+    if (l !== 'en' && l !== 'it') l = 'fr';
+    lang = l;
+    var d = l === 'fr' ? null : I18N[l];
+    all('[data-t]').forEach(function (el) { var k = el.getAttribute('data-t'), v = d && d[k] != null ? d[k] : FR[k]; if (el.innerHTML !== v) el.innerHTML = v; });
+    all('[data-ta]').forEach(function (el) {
+      el.getAttribute('data-ta').split(' ').forEach(function (p) { var a = p.split(':'), v = d && d[a[1]] != null ? d[a[1]] : FRA[a[1]]; el.setAttribute(a[0], v); });
+    });
+    document.documentElement.lang = l;
+    all('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    recount();
+    try { localStorage.setItem('monachub-lang', l); } catch (err) {}
+    trackers.forEach(function (t) { t(); });
+  }
+  all('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('monachub-lang'); } catch (err) {}
+  if (saved && saved !== 'fr') setLang(saved);
+
+  show(location.hash.slice(1), true);
+})();
+
+</script>
+</body>
+</html>
